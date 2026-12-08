@@ -5,6 +5,8 @@ namespace TowerDefenseApp.GameLogic.Enemies;
 
 public class Enemy
 {
+    public int GoldReward = 20;
+    
     // in tile position
     public double X;
     public double Y;
