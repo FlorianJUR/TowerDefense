@@ -4,6 +4,7 @@ using TowerDefenseApp.GameLogic.Enemies;
 using TowerDefenseApp.GameLogic.Maps;
 using TowerDefenseApp.Models;
 using TowerDefenseApp.GameLogic.Towers;
+using TowerDefenseApp.GameLogic.Economy;
 
 
 namespace TowerDefenseApp.GameLogic.Engine;
@@ -15,6 +16,7 @@ public class GameEngine
     public Enemy Enemy;
     public List<Tower> Towers = new List<Tower>();
     public GameBase gamebase = new GameBase();
+    public Wallet Wallet = new Wallet();
     private List<Tile> path;
 
     private GameMap map;
@@ -35,6 +37,7 @@ public class GameEngine
         
         if (Enemy.EnemyDead)
         {
+            Wallet.Earn(Enemy.GoldReward);
             Enemy = new Enemy(path);
         }
         else if (Enemy.ReachedBase)
@@ -65,9 +68,17 @@ public class GameEngine
         }
         return true;
     }
+
+    public bool CanAffordTower()
+    {
+        Tower model = new Tower(0, 0);
+        return Wallet.CanAfford(model.Cost);
+    }
+
     public Tower BuildTower(int row, int column)
     {
         Tower newTower = new Tower(row, column);
+        Wallet.Spend(newTower.Cost);
         Towers.Add(newTower);
         return newTower;
     }
