@@ -4,6 +4,7 @@ namespace TowerDefenseApp.GameLogic.Towers;
 
 public class Tower
 {
+    public int Cost = 50; // default cost of a tower
     public int Row;
     public int Column;
 
