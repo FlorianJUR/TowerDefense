@@ -31,6 +31,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private double selectedY;
     [ObservableProperty] private string messageText = "Click sur une case verte pour construire une tour";
 
+    [ObservableProperty] private string goldText = "Or : 100";
     [ObservableProperty] private string timeText = "Temps : 0.0 s";
     [ObservableProperty] private string healthText = "Base : 10 PV";
 
@@ -65,6 +66,7 @@ public partial class MainViewModel : ViewModelBase
     public void OnTick(object? sender, EventArgs e)
     {
         engine.Update(0.016);
+        GoldText = "Or : " + engine.Wallet.Gold;
         TimeText = "Temps : " + engine.time.ToString("F1") + " s, Ennemi:" + engine.Enemy.Health + " PV";
         HealthText = "Base : " + engine.gamebase.Health + " PV";
 
@@ -97,6 +99,11 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
+        if (engine.CanAffordTower() == false)
+        {
+            MessageText = "Pas assez d'or";
+            return;
+        }
         AddTower();
     }
 
