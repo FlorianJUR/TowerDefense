@@ -96,6 +96,7 @@
                     Canvas.Left="{Binding EnemyX}"
                     Canvas.Top="{Binding EnemyY}" />
         </Canvas>
+
         <TextBlock Text="{Binding TimeText}"
                 FontSize="20"
                 HorizontalAlignment="Right"
@@ -106,6 +107,13 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Margin="10" />
+    <!--gold-->
+        <TextBlock Text="{Binding GoldText}"
+                FontSize="30"
+                Foreground="Gold"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="30" />
     <!--tower button-->
         <StackPanel HorizontalAlignment="Right"
                     VerticalAlignment="Center"
