@@ -5,6 +5,7 @@ using TowerDefenseApp.GameLogic.Maps;
 using TowerDefenseApp.Models;
 using TowerDefenseApp.GameLogic.Towers;
 using TowerDefenseApp.GameLogic.Economy;
+using TowerDefenseApp.GameLogic.Waves;
 
 
 namespace TowerDefenseApp.GameLogic.Engine;
@@ -14,6 +15,8 @@ public class GameEngine
     public double time = 0;
 
     public Enemy Enemy;
+    public List<Enemy> Enemies = new List<Enemy>();
+    public Wave Wave;
     public List<Tower> Towers = new List<Tower>();
     public GameBase gamebase = new GameBase();
     public Wallet Wallet = new Wallet();
@@ -21,11 +24,11 @@ public class GameEngine
 
     private GameMap map;
 
-    public GameEngine(GameMap map)
+    public GameEngine(GameMap map, WaveData waves)
     {
         this.map = map;
         path = map.GetPath();
-        Enemy = new Enemy(path);
+        Wave = new Wave(waves);
     }
 
     // call update every tick
@@ -33,22 +36,37 @@ public class GameEngine
     {
         time = time + deltaTime;
 
-        Enemy.Update(deltaTime);
-        
-        if (Enemy.EnemyDead)
+        int health = Wave.Update(deltaTime);
+        if (health > 0)
         {
-            Wallet.Earn(Enemy.GoldReward);
-            Enemy = new Enemy(path);
+            Enemies.Add(new Enemy(path, health));
         }
-        else if (Enemy.ReachedBase)
+
+        foreach (Enemy enemy in Enemies)
         {
-            gamebase.TakeDamage(1);
-            Enemy = new Enemy(path);
+            enemy.Update(deltaTime);
         }
 
         foreach (Tower tower in Towers)
         {
-            tower.Update(deltaTime, Enemy);
+            tower.Update(deltaTime, Enemies);
+        }
+
+        //remove dead enemies or if the base is reached
+        for (int i = Enemies.Count - 1; i >= 0; i--) // go from the end to the start
+        {
+            Enemy enemy = Enemies[i];
+
+            if (enemy.EnemyDead)
+            {
+                Wallet.Earn(enemy.GoldReward);
+                Enemies.RemoveAt(i);
+            }
+            else if (enemy.ReachedBase)
+            {
+                gamebase.TakeDamage(1);
+                Enemies.RemoveAt(i);
+            }
         }
     }
 
