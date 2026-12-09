@@ -26,8 +26,4 @@ public partial class EnemyViewModel : ObservableObject
         PosY = enemy.Y * TileViewModel.size + offset;
     }
 
-    public Enemy GetEnemy()
-    {
-        return enemy;
-    }
 }
