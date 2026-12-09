@@ -19,9 +19,10 @@ public class Enemy
     private int targetIndex = 1;
 
     // constructor: get on the spawn tile
-    public Enemy(List<Tile> path)
+    public Enemy(List<Tile> path, int health)
     {
         this.path = path;
+        Health = health;
         X = path[0].Column;
         Y = path[0].Row;
     }
