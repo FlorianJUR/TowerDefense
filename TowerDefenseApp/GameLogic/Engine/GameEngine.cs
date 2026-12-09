@@ -14,6 +14,7 @@ public class GameEngine
 {
     public double time = 0;
 
+    public GameState State = GameState.Playing;
     public Enemy Enemy;
     public List<Enemy> Enemies = new List<Enemy>();
     public Wave Wave;
@@ -34,6 +35,8 @@ public class GameEngine
     // call update every tick
     public void Update(double deltaTime)
     {
+        if (State != GameState.Playing) return;
+
         time = time + deltaTime;
 
         int health = Wave.Update(deltaTime);
@@ -68,6 +71,7 @@ public class GameEngine
                 Enemies.RemoveAt(i);
             }
         }
+        CheckEnd();
     }
 
     public bool CanBuild(int row, int column)
@@ -100,4 +104,23 @@ public class GameEngine
         Towers.Add(newTower);
         return newTower;
     }
+
+    private void CheckEnd()
+    {
+        // defeat
+        if (gamebase.IsDestroyed)
+        {
+            State = GameState.Lost;
+            return;
+        }
+
+        // victory
+        if (Wave.AllSpawned && Enemies.Count == 0)
+        {
+            State = GameState.Won;
+        }
+    }
+
+
 }
+
