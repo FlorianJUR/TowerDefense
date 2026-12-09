@@ -1,4 +1,6 @@
 using TowerDefenseApp.GameLogic.Enemies;
+using System.Collections.Generic;
+
 
 namespace TowerDefenseApp.GameLogic.Towers;
 
@@ -19,15 +21,21 @@ public class Tower
         Column = column;
     }
 
-    public void Update(double deltaTime, Enemy enemy)
+    public void Update(double deltaTime, List<Enemy> enemies)
     {
         timer = timer+deltaTime;
 
         if(timer < Reload) return;
-        else if (InRange(enemy))
+        
+        foreach (Enemy enemy in enemies)
         {
-            enemy.TakeDamage(Damage);
-            timer =0;
+
+            if (InRange(enemy))
+            {
+                enemy.TakeDamage(Damage);
+                timer =0;
+                return;
+            }
         }
     }
 
