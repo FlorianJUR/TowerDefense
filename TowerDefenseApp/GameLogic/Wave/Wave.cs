@@ -5,7 +5,7 @@ public class Wave
     private WaveData data;
 
     private int CurrentWave = 0;
-    private int SpawnedInWave = 0;   //enemies already spawned in this wave
+    private int SpawnedInWave = 0;
     private double timer = 0;        //since the last spawn
 
     public bool AllSpawned = false;
