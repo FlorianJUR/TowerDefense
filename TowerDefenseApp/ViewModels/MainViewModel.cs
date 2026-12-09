@@ -37,6 +37,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string goldText = "Or : 100";
     [ObservableProperty] private string timeText = "Temps : 0.0 s";
     [ObservableProperty] private string healthText = "Base : 10 PV";
+    [ObservableProperty] private string endGameText = "";
 
     public MainViewModel()
     {
@@ -71,6 +72,13 @@ public partial class MainViewModel : ViewModelBase
         GoldText = "Or : " + engine.Wallet.Gold;
         TimeText = "Temps : " + engine.time.ToString("F1") + " s | Vague " + engine.Wave.WaveNumber;
         HealthText = "Base : " + engine.gamebase.Health + " PV";
+
+        if (engine.State == GameState.Won) EndGameText = "VICTOIRE";
+        if (engine.State == GameState.Lost) EndGameText = "DÉFAITE: Base détruite";
+        if (engine.State != GameState.Playing)
+        {
+            timer.Stop();
+        }
 
         enemiesview.Clear();
 
