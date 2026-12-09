@@ -1,0 +1,7 @@
+{
+  "waves": [
+    { "count": 3, "delay": 2.0, "health": 3 },
+    { "count": 5, "delay": 1.5, "health": 5 },
+    { "count": 8, "delay": 1.0, "health": 8 }
+  ]
+}
