@@ -8,6 +8,8 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using TowerDefenseApp.GameLogic.Towers;
 using System.Collections.ObjectModel;
+using TowerDefenseApp.GameLogic.Waves;
+using TowerDefenseApp.GameLogic.Enemies;
 
 
 
@@ -19,6 +21,7 @@ public partial class MainViewModel : ViewModelBase
 
     // add to list form the screen
     public ObservableCollection<TowerViewModel> towersview { get; set; } = new ObservableCollection<TowerViewModel>();
+    public ObservableCollection<EnemyViewModel> enemiesview { get; set; } = new ObservableCollection<EnemyViewModel>();
 
     public GameEngine engine;
     public DispatcherTimer timer = new DispatcherTimer();
@@ -35,23 +38,22 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string timeText = "Temps : 0.0 s";
     [ObservableProperty] private string healthText = "Base : 10 PV";
 
-    [ObservableProperty] private double enemyX;
-    [ObservableProperty] private double enemyY;
-
     public MainViewModel()
     {
         // take the Map1.json file copied in the executable folder
         string path = Path.Combine(AppContext.BaseDirectory, "Database", "Maps", "Map1.json");
-        
         LoadMap loader = new LoadMap();
         GameMap map = loader.Load(path);
+
+        string wavesPath = Path.Combine(AppContext.BaseDirectory, "Database", "Waves", "Wave.json");
+        WaveData waves = new LoadWave().Load(wavesPath);
         
         foreach (Tile tile in map.tiles)
         {
             tilesview.Add(new TileViewModel(tile));
         }
 
-        engine = new GameEngine(map);
+        engine = new GameEngine(map, waves);
 
         foreach (Tower tower in engine.Towers)
         {
@@ -67,12 +69,15 @@ public partial class MainViewModel : ViewModelBase
     {
         engine.Update(0.016);
         GoldText = "Or : " + engine.Wallet.Gold;
-        TimeText = "Temps : " + engine.time.ToString("F1") + " s, Ennemi:" + engine.Enemy.Health + " PV";
+        TimeText = "Temps : " + engine.time.ToString("F1") + " s | Vague " + engine.Wave.WaveNumber;
         HealthText = "Base : " + engine.gamebase.Health + " PV";
 
-        int enemySize = 20;
-        EnemyX = engine.Enemy.X * TileViewModel.size + (TileViewModel.size - enemySize) / 2;
-        EnemyY = engine.Enemy.Y * TileViewModel.size + (TileViewModel.size - enemySize) / 2;
+        enemiesview.Clear();
+
+        foreach (Enemy enemy in engine.Enemies)
+        {
+            enemiesview.Add(new EnemyViewModel(enemy));
+        }
     }
 
     public void SelectTile(TileViewModel tile)
