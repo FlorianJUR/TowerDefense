@@ -147,5 +147,14 @@
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
         </StackPanel>
+    <!--endgame message-->
+        <TextBlock Text="{Binding EndGameText}"
+                FontSize="64"
+                FontWeight="Bold"
+                Foreground="Black"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="10"
+                IsHitTestVisible="False" />
     </Grid>
 </Window>
