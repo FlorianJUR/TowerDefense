@@ -91,11 +91,24 @@
                 Canvas.Top="{Binding SelectedY}" />
         </Canvas>
     <!--enemy-->
-        <Canvas>
-            <Ellipse Width="20" Height="20" Fill="Black"
-                    Canvas.Left="{Binding EnemyX}"
-                    Canvas.Top="{Binding EnemyY}" />
-        </Canvas>
+        <ItemsControl ItemsSource="{Binding enemiesview}" IsHitTestVisible="False">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.Styles>
+                <Style Selector="ItemsControl > ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding PosX}" />
+                    <Setter Property="Canvas.Top" Value="{Binding PosY}" />
+                </Style>
+            </ItemsControl.Styles>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Ellipse Width="{Binding size}" Height="{Binding size}" Fill="Black" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
         <TextBlock Text="{Binding TimeText}"
                 FontSize="20"
