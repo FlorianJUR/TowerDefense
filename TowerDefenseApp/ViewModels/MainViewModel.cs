@@ -104,7 +104,22 @@ public partial class MainViewModel : ViewModelBase
         SelectedX = tile.column * TileViewModel.size;
         SelectedY = tile.row * TileViewModel.size;
         IsTileSelected = true;
-        MessageText = "Case sélectionnée";
+
+        ShowTileInfo();
+    }
+
+    private void ShowTileInfo()
+    {
+        Tower tower = engine.GetTower(selectedRow, selectedColumn);
+
+        if (tower == null)
+        {
+            TargetingText = "Sélectionne une tour";
+        }
+        else
+        {
+            TargetingText = "Ciblage: " + tower.targeting.Name;
+        }
     }
     public void BuildTower()
     {
