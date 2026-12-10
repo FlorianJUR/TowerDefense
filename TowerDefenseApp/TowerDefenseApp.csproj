@@ -15,6 +15,7 @@
   <ItemGroup>
   <Content Include="Database\Maps\*.json" CopyToOutputDirectory="PreserveNewest" />
   <Content Include="Database\Waves\*.json" CopyToOutputDirectory="PreserveNewest" />
+  <Content Include="Database\EnemiesType\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
