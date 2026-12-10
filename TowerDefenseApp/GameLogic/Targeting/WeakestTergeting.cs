@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+using TowerDefenseApp.GameLogic.Enemies;
+using TowerDefenseApp.GameLogic.Towers;
+
+namespace TowerDefenseApp.GameLogic.Targeting;
+
+public class WeakestTargeting : TargetingStrat
+{
+    public string Name { get { return "Moins fort"; } }
+
+    public Enemy Choose(Tower tower, List<Enemy> enemies)
+    {
+        Enemy best = null;
+
+        foreach (Enemy enemy in enemies)
+        {
+            if (tower.InRange(enemy) == false) continue;
+
+            if (best == null || enemy.Health < best.Health)
+            {
+                best = enemy;
+            }
+        }
+
+        return best;
+    }
+}
