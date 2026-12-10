@@ -10,7 +10,8 @@ using TowerDefenseApp.GameLogic.Towers;
 using System.Collections.ObjectModel;
 using TowerDefenseApp.GameLogic.Waves;
 using TowerDefenseApp.GameLogic.Enemies;
-
+using System.Collections.Generic;
+using TowerDefenseApp.GameLogic.Targeting;
 
 
 namespace TowerDefenseApp.ViewModels;
@@ -28,6 +29,12 @@ public partial class MainViewModel : ViewModelBase
 
     private int selectedRow;
     private int selectedColumn;
+    private List<TargetingStrat> strategies = new List<TargetingStrat>()
+    {
+        new ClosestTargeting(),
+        new StrongestTargeting(),
+        new WeakestTargeting()
+    };
 
     [ObservableProperty] private bool isTileSelected = false;
     [ObservableProperty] private double selectedX;
@@ -38,6 +45,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string timeText = "Temps : 0.0 s";
     [ObservableProperty] private string healthText = "Base : 10 PV";
     [ObservableProperty] private string endGameText = "";
+    [ObservableProperty] private string targetingText = "Ciblage: Proche";
 
     public MainViewModel()
     {
@@ -96,13 +104,28 @@ public partial class MainViewModel : ViewModelBase
         SelectedX = tile.column * TileViewModel.size;
         SelectedY = tile.row * TileViewModel.size;
         IsTileSelected = true;
-        MessageText = "Case sélectionnée";
+
+        ShowTileInfo();
+    }
+
+    private void ShowTileInfo()
+    {
+        Tower tower = engine.GetTower(selectedRow, selectedColumn);
+
+        if (tower == null)
+        {
+            TargetingText = "Sélectionne une tour";
+        }
+        else
+        {
+            TargetingText = "Ciblage: " + tower.targeting.Name;
+        }
     }
     public void BuildTower()
     {
         if (IsTileSelected == false)
         {
-            MessageText = "Veuillez sélectionner une case";
+            MessageText = "Sélectionne une case";
             return;
         }
 
@@ -126,4 +149,37 @@ public partial class MainViewModel : ViewModelBase
         towersview.Add(new TowerViewModel(tower));
         MessageText = "Tour contruite";
     }
+
+    public void ChangeTargeting()
+    {
+        if (IsTileSelected == false)
+        {
+            MessageText = "Sélectionne une case";
+            return;
+        }
+
+        Tower tower = engine.GetTower(selectedRow, selectedColumn);
+
+        if (tower == null)
+        {
+            MessageText = "Pas de tour sur cette case";
+            return;
+        }
+
+        int index = 0;
+        for (int i = 0; i < strategies.Count; i++)
+        {
+            if (strategies[i].Name == tower.targeting.Name) 
+            {
+                index = i;
+            }
+        }
+
+        // return to the first strategy
+        int next = (index + 1) % strategies.Count;
+        tower.targeting = strategies[next];
+
+        TargetingText = "Ciblage: " + tower.targeting.Name;
+    }
+
 }

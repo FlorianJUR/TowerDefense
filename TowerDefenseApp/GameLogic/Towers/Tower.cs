@@ -1,6 +1,6 @@
 using TowerDefenseApp.GameLogic.Enemies;
 using System.Collections.Generic;
-
+using TowerDefenseApp.GameLogic.Targeting;
 
 namespace TowerDefenseApp.GameLogic.Towers;
 
@@ -14,6 +14,8 @@ public class Tower
     public int Damage = 1;
     public int Reload = 1; // s
 
+    public TargetingStrat targeting = new ClosestTargeting();
+
     private double timer = 0;
 
     public Tower(int row, int column){
@@ -23,29 +25,29 @@ public class Tower
 
     public void Update(double deltaTime, List<Enemy> enemies)
     {
-        timer = timer+deltaTime;
+        timer = timer + deltaTime;
 
-        if(timer < Reload) return;
-        
-        foreach (Enemy enemy in enemies)
+        if (timer < Reload) return;
+
+        Enemy target = targeting.Choose(this, enemies);
+
+        if (target != null)
         {
-
-            if (InRange(enemy))
-            {
-                enemy.TakeDamage(Damage);
-                timer =0;
-                return;
-            }
+            target.TakeDamage(Damage);
+            timer = 0;
         }
     }
 
-    // compute the enemy distance and return true if the distance is within the range
-    private bool InRange(Enemy enemy)
+    public double DistanceTo(Enemy enemy)
     {
         double dx = enemy.X - Column;
         double dy = enemy.Y - Row;
-        double distance = System.Math.Sqrt(dx * dx + dy * dy); // circle r**2 = x**2 + y**2
+        return System.Math.Sqrt(dx * dx + dy * dy);
+    }
 
-        return distance <= Range;
+    // return true if the distance is within the range
+    public bool InRange(Enemy enemy)
+    {
+        return DistanceTo(enemy) <= Range;
     }
 }

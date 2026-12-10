@@ -6,7 +6,7 @@ using TowerDefenseApp.Models;
 using TowerDefenseApp.GameLogic.Towers;
 using TowerDefenseApp.GameLogic.Economy;
 using TowerDefenseApp.GameLogic.Waves;
-
+using TowerDefenseApp.GameLogic.Targeting;
 
 namespace TowerDefenseApp.GameLogic.Engine;
 
@@ -95,6 +95,15 @@ public class GameEngine
     {
         Tower model = new Tower(0, 0);
         return Wallet.CanAfford(model.Cost);
+    }
+    
+    public Tower GetTower(int row, int column)
+    {
+        foreach (Tower tower in Towers)
+        {
+            if (tower.Row == row && tower.Column == column) return tower;
+        }
+        return null;
     }
 
     public Tower BuildTower(int row, int column)
