@@ -64,4 +64,10 @@ public class Enemy
             EnemyDead = true;
         }
     }
+
+    // bigger = closer to the base, must be one enemy /tile
+    public double MapProgress()
+    {
+        return targetIndex;
+    }
 }
