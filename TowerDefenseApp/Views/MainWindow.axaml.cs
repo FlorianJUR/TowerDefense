@@ -26,4 +26,10 @@ public partial class MainWindow : Window
         MainViewModel viewModel = (MainViewModel)DataContext;
         viewModel.BuildTower();
     }
+    private void OnTargetingClicked(object? sender, RoutedEventArgs e)
+    {
+        MainViewModel viewModel = (MainViewModel)DataContext;
+        viewModel.ChangeTargeting();
+    }
+
 }
