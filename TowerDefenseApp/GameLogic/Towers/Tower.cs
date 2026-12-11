@@ -18,6 +18,10 @@ public class Tower
     public string Color;
     public double Effect;
     public double Radius;
+    public int Level = 1;
+    public int MaxLevel;
+    public int UpgradeCost;
+    public int TotalSpent;
 
     public TargetingStrat targeting = new ClosestTargeting();
 
@@ -38,6 +42,9 @@ public class Tower
         Color = definition.color;
         Effect = definition.effect;
         Radius = definition.radius;
+        MaxLevel = definition.maxLevel;
+        UpgradeCost = definition.upgradeCost;
+        TotalSpent = definition.cost;
     }
 
     public void Update(double deltaTime, List<Enemy> enemies)
@@ -67,4 +74,26 @@ public class Tower
     {
         return DistanceTo(enemy) <= Range;
     }
+
+    public bool CanUpgrade()
+    {
+        return Level < MaxLevel;
+    }
+
+    public void Upgrade()
+    {
+        Level = Level + 1;
+        TotalSpent = TotalSpent + UpgradeCost;
+
+        Damage = Damage + 1;
+        Range = Range + 0.5;
+        Reload = Reload * 0.9;
+    }
+
+    // 70% of invested gold
+    public int SellPrice()
+    {
+        return (int)(TotalSpent * 0.7);
+    }
+
 }
