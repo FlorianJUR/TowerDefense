@@ -12,26 +12,15 @@
       "radius": 0
     },
     {
-      "type": "sniper",
-      "attack": "area",
-      "cost": 80,
-      "range": 5,
-      "damage": 3,
-      "reload": 1.5,
-      "color": "Grey",
-      "effect": 0,
-      "radius": 1.5
-    },
-    {
       "type": "slow",
       "attack": "slow",
       "cost": 60,
       "range": 2,
       "damage": 0,
-      "reload": 1.0,
+      "reload": 0.2,
       "color": "DeepSkyBlue",
       "effect": 0.4,
-      "radius": 0
+      "radius": 0.5
     },
     {
       "type": "area",
