@@ -105,7 +105,7 @@
             </ItemsControl.Styles>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Ellipse Width="{Binding size}" Height="{Binding size}" Fill="Black" />
+                    <Ellipse Width="{Binding size}" Height="{Binding size}" Fill="{Binding color}" />
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
