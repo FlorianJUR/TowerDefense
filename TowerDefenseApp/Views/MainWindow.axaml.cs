@@ -36,4 +36,13 @@ public partial class MainWindow : Window
         MainViewModel viewModel = (MainViewModel)DataContext;
         viewModel.ChangeTowerType();
     }
+    private void OnUpgradeClicked(object? sender, RoutedEventArgs e)
+    {
+        ((MainViewModel)DataContext).UpgradeSelectedTower();
+    }
+
+    private void OnSellClicked(object? sender, RoutedEventArgs e)
+    {
+        ((MainViewModel)DataContext).SellSelectedTower();
+    }
 }

@@ -16,6 +16,13 @@ public class TowerViewModel
     public double rangeY { get; set; }
     public double rangeDiameter { get; set;}
 
+    // tower removal access
+    private Tower tower;
+    public Tower GetTower() 
+    { 
+        return tower;
+    }
+
     public TowerViewModel(Tower tower)
     {
         color = tower.Color;

@@ -127,7 +127,7 @@
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Margin="30" />
-    <!--tower/targeting button-->
+    <!--buttons-->
         <StackPanel HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Margin="10"
@@ -142,7 +142,7 @@
 
             <TextBlock Text="{Binding MessageText}"
                     FontSize="16"
-                    Width="250"
+                    Width="400"
                     Height="40"
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
@@ -156,7 +156,7 @@
 
             <TextBlock Text="{Binding TargetingText}"
                     FontSize="16"
-                    Width="250"
+                    Width="400"
                     Height="40"
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
@@ -170,10 +170,24 @@
 
             <TextBlock Text="{Binding TowerTypeText}"
                     FontSize="16"
-                    Width="250"
+                    Width="400"
                     Height="40"
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
+
+            <Button Content="AMELIORER" 
+                    FontSize="18"
+                    Width="150" 
+                    Height="40"
+                    HorizontalAlignment="Right" 
+                    Click="OnUpgradeClicked" />
+
+            <Button Content="VENDRE" 
+                    FontSize="18" 
+                    Width="150" 
+                    Height="40"
+                    HorizontalAlignment="Right" 
+                    Click="OnSellClicked" />
         </StackPanel>
     <!--endgame message-->
         <TextBlock Text="{Binding EndGameText}"

@@ -13,6 +13,8 @@ public class TowerDefinition
     public string color { get; set; } = "Purple";
     public double effect { get; set; }
     public double radius { get; set; }
+    public int upgradeCost { get; set; }
+    public int maxLevel { get; set; }
 }
 
 public class TowerData

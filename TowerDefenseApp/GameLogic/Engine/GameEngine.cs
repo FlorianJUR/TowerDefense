@@ -133,6 +133,22 @@ public class GameEngine
         }
     }
 
+    public bool CanAffordUpgrade(Tower tower)
+    {
+        return tower.CanUpgrade() && Wallet.CanAfford(tower.UpgradeCost);
+    }
+
+    public void UpgradeTower(Tower tower)
+    {
+        Wallet.Spend(tower.UpgradeCost);
+        tower.Upgrade();
+    }
+
+    public void SellTower(Tower tower)
+    {
+        Wallet.Earn(tower.SellPrice());
+        Towers.Remove(tower);
+    }
 
 }
 
