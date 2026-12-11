@@ -130,7 +130,7 @@ public partial class MainViewModel : ViewModelBase
         }
         else
         {
-            TargetingText = "Ciblage: " + tower.targeting.Name;
+            TargetingText = "Niveau: " + tower.Level + ", Ciblage: " + tower.targeting.Name + ", Vente: " + tower.SellPrice();
         }
     }
     public void BuildTower()
@@ -191,7 +191,7 @@ public partial class MainViewModel : ViewModelBase
         int next = (index + 1) % strategies.Count;
         tower.targeting = strategies[next];
 
-        TargetingText = "Ciblage: " + tower.targeting.Name;
+        ShowTileInfo();
     }
 
     public void ChangeTowerType()
@@ -201,5 +201,60 @@ public partial class MainViewModel : ViewModelBase
         selectedType = towerFactory.Types[next];
         TowerTypeText = "Tour: " + selectedType + " (" + towerFactory.GetCost(selectedType) + " gold)";
     }
+
+    private Tower GetSelectedTower()
+    {
+        Tower tower = engine.GetTower(selectedRow, selectedColumn);
+
+        if (tower == null)
+        {
+            MessageText = "Pas de tour sur cette case";
+        }
+
+        return tower;
+    }
+
+    public void UpgradeSelectedTower()
+    {
+        Tower tower = GetSelectedTower();
+        if (tower == null) return;
+
+        if (tower.CanUpgrade() == false)
+        {
+            MessageText = "Niveau Max";
+            return;
+        }
+
+        if (engine.CanAffordUpgrade(tower) == false)
+        {
+            MessageText = "Pas assez d'or";
+            return;
+        }
+
+        engine.UpgradeTower(tower);
+        RefreshTowerViews();
+        MessageText = "Tour améliorée: niveau " + tower.Level;
+    }
+
+    public void SellSelectedTower()
+    {
+        Tower tower = GetSelectedTower();
+        if (tower == null) return;
+
+        engine.SellTower(tower);
+        RefreshTowerViews();
+        ShowTileInfo();
+        MessageText = "Tour vendue";
+    }
+
+    private void RefreshTowerViews()
+    {
+        towersview.Clear();
+        foreach (Tower tower in engine.Towers)
+        {
+            towersview.Add(new TowerViewModel(tower));
+        }
+    }
+
 
 }
