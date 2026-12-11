@@ -1,7 +1,25 @@
 {
+  "waveDelay": 5.0,
   "waves": [
-    { "count": 3, "delay": 2.0, "health": 3 },
-    { "count": 5, "delay": 1.5, "health": 5 },
-    { "count": 8, "delay": 1.0, "health": 8 }
+    { "enemies": [{ "type": "normal", "count": 3, "delay": 2.0 }] },
+    {
+      "enemies": [
+        { "type": "normal", "count": 4, "delay": 1.5 },
+        { "type": "fast", "count": 3, "delay": 1.0 }
+      ]
+    },
+    {
+      "enemies": [
+        { "type": "tank", "count": 2, "delay": 3.0 },
+        { "type": "fast", "count": 5, "delay": 0.8 }
+      ]
+    },
+    {
+      "enemies": [
+        { "type": "normal", "count": 4, "delay": 1.5 },
+        { "type": "tank", "count": 2, "delay": 3.0 },
+        { "type": "fast", "count": 5, "delay": 0.8 }
+      ]
+    }
   ]
 }

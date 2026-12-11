@@ -10,11 +10,14 @@ public partial class EnemyViewModel : ObservableObject
     [ObservableProperty] private double posX;
     [ObservableProperty] private double posY;
 
-    public double size { get; set; } = 20;
+    public string color { get; set; }
+    public double size { get; set; }
 
     public EnemyViewModel(Enemy enemy)
     {
         this.enemy = enemy;
+        color = enemy.Color;
+        size = enemy.Size;
         Refresh();
     }
 

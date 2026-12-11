@@ -5,24 +5,35 @@ namespace TowerDefenseApp.GameLogic.Enemies;
 
 public class Enemy
 {
-    public int GoldReward = 20;
-    
+   
     // in tile position
     public double X;
     public double Y;
-    public double Speed = 3;
-    public int Health = 5;
+    public double Speed;
+    public int GoldReward;
+    public int Health;
+    public string Type;
+    public int Damage;
+    public string Color;
+    public double Size;
 
     public bool ReachedBase = false;
     public bool EnemyDead = false;
     private List<Tile> path;
     private int targetIndex = 1;
 
-    // constructor: get on the spawn tile
-    public Enemy(List<Tile> path, int health)
+    public Enemy(List<Tile> path, EnemyDefinition definition)
     {
         this.path = path;
-        Health = health;
+
+        Type = definition.type;
+        Health = definition.health;
+        Speed = definition.speed;
+        GoldReward = definition.reward;
+        Damage = definition.damage;
+        Color = definition.color;
+        Size = definition.size;
+
         X = path[0].Column;
         Y = path[0].Row;
     }

@@ -10,7 +10,6 @@ using TowerDefenseApp.GameLogic.Towers;
 using System.Collections.ObjectModel;
 using TowerDefenseApp.GameLogic.Waves;
 using TowerDefenseApp.GameLogic.Enemies;
-using System.Collections.Generic;
 using TowerDefenseApp.GameLogic.Targeting;
 
 
@@ -56,13 +55,16 @@ public partial class MainViewModel : ViewModelBase
 
         string wavesPath = Path.Combine(AppContext.BaseDirectory, "Database", "Waves", "Wave.json");
         WaveData waves = new LoadWave().Load(wavesPath);
+
+        string enemiesPath = Path.Combine(AppContext.BaseDirectory, "Database", "EnemiesType", "EnemyType.json");
+        EnemyFactory enemyCreation = new EnemyFactory(enemiesPath, map.GetPath());
+
+        engine = new GameEngine(map, waves, enemyCreation);
         
         foreach (Tile tile in map.tiles)
         {
             tilesview.Add(new TileViewModel(tile));
         }
-
-        engine = new GameEngine(map, waves);
 
         foreach (Tower tower in engine.Towers)
         {

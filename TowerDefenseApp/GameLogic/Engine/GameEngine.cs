@@ -24,10 +24,12 @@ public class GameEngine
     private List<Tile> path;
 
     private GameMap map;
+    private EnemyFactory factory;
 
-    public GameEngine(GameMap map, WaveData waves)
+    public GameEngine(GameMap map, WaveData waves, EnemyFactory factory )
     {
         this.map = map;
+        this.factory = factory;
         path = map.GetPath();
         Wave = new Wave(waves);
     }
@@ -39,10 +41,10 @@ public class GameEngine
 
         time = time + deltaTime;
 
-        int health = Wave.Update(deltaTime);
-        if (health > 0)
+        string type = Wave.Update(deltaTime);
+        if (type != null)
         {
-            Enemies.Add(new Enemy(path, health));
+            Enemies.Add(factory.Create(type));
         }
 
         foreach (Enemy enemy in Enemies)
@@ -67,7 +69,7 @@ public class GameEngine
             }
             else if (enemy.ReachedBase)
             {
-                gamebase.TakeDamage(1);
+                gamebase.TakeDamage(enemy.Damage);
                 Enemies.RemoveAt(i);
             }
         }
