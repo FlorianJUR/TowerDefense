@@ -1,26 +1,43 @@
 using TowerDefenseApp.GameLogic.Enemies;
 using System.Collections.Generic;
-using TowerDefenseApp.GameLogic.Targeting;
+using TowerDefenseApp.GameLogic.Towers.Attacks;
+using TowerDefenseApp.GameLogic.Towers.Targeting;
 
 namespace TowerDefenseApp.GameLogic.Towers;
 
 public class Tower
 {
-    public int Cost = 50; // default cost of a tower
     public int Row;
     public int Column;
 
-    public int Range = 3;
-    public int Damage = 1;
-    public int Reload = 1; // s
+    public string Type;
+    public int Cost;
+    public double Range;
+    public int Damage;
+    public double Reload;
+    public string Color;
+    public double Effect;
+    public double Radius;
 
     public TargetingStrat targeting = new ClosestTargeting();
 
     private double timer = 0;
+    private AttackStrat attack;
 
-    public Tower(int row, int column){
+    public Tower(int row, int column, TowerDefinition definition, AttackStrat attack)
+    {
         Row = row;
         Column = column;
+        this.attack = attack;
+
+        Type = definition.type;
+        Cost = definition.cost;
+        Range = definition.range;
+        Damage = definition.damage;
+        Reload = definition.reload;
+        Color = definition.color;
+        Effect = definition.effect;
+        Radius = definition.radius;
     }
 
     public void Update(double deltaTime, List<Enemy> enemies)
@@ -33,7 +50,7 @@ public class Tower
 
         if (target != null)
         {
-            target.TakeDamage(Damage);
+            attack.Fire(this, target, enemies);
             timer = 0;
         }
     }
