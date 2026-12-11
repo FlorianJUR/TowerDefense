@@ -133,7 +133,7 @@
                     Margin="10"
                     Spacing="5">
 
-            <Button Content="TOUR"
+            <Button Content="PLACER"
                     FontSize="24"
                     Width="150"
                     Height="60"
@@ -161,6 +161,19 @@
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
 
+            <Button Content="TYPE DE TOUR" 
+                    FontSize="18" 
+                    Width="150" 
+                    Height="40"
+                    HorizontalAlignment="Right" 
+                    Click="OnTypeClicked" />
+
+            <TextBlock Text="{Binding TowerTypeText}"
+                    FontSize="16"
+                    Width="250"
+                    Height="40"
+                    TextWrapping="Wrap"
+                    TextAlignment="Right" />
         </StackPanel>
     <!--endgame message-->
         <TextBlock Text="{Binding EndGameText}"

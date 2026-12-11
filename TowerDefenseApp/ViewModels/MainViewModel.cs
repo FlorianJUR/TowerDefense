@@ -10,7 +10,7 @@ using TowerDefenseApp.GameLogic.Towers;
 using System.Collections.ObjectModel;
 using TowerDefenseApp.GameLogic.Waves;
 using TowerDefenseApp.GameLogic.Enemies;
-using TowerDefenseApp.GameLogic.Targeting;
+using TowerDefenseApp.GameLogic.Towers.Targeting;
 
 
 namespace TowerDefenseApp.ViewModels;
@@ -35,6 +35,9 @@ public partial class MainViewModel : ViewModelBase
         new WeakestTargeting()
     };
 
+    private string selectedType;
+    private TowerFactory towerFactory;
+
     [ObservableProperty] private bool isTileSelected = false;
     [ObservableProperty] private double selectedX;
     [ObservableProperty] private double selectedY;
@@ -45,6 +48,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string healthText = "Base : 10 PV";
     [ObservableProperty] private string endGameText = "";
     [ObservableProperty] private string targetingText = "Ciblage: Proche";
+    [ObservableProperty] private string towerTypeText = "Tour: basique";
 
     public MainViewModel()
     {
@@ -57,9 +61,15 @@ public partial class MainViewModel : ViewModelBase
         WaveData waves = new LoadWave().Load(wavesPath);
 
         string enemiesPath = Path.Combine(AppContext.BaseDirectory, "Database", "EnemiesType", "EnemyType.json");
-        EnemyFactory enemyCreation = new EnemyFactory(enemiesPath, map.GetPath());
+        EnemyFactory enemyFactory = new EnemyFactory(enemiesPath, map.GetPath());
 
-        engine = new GameEngine(map, waves, enemyCreation);
+        string towersPath = Path.Combine(AppContext.BaseDirectory, "Database", "TowersType", "TowerType.json");
+        towerFactory = new TowerFactory(towersPath);
+        selectedType = towerFactory.Types[0];
+
+        engine = new GameEngine(map, waves, enemyFactory, towerFactory);
+
+
         
         foreach (Tile tile in map.tiles)
         {
@@ -137,7 +147,7 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        if (engine.CanAffordTower() == false)
+        if (engine.CanAffordTower(selectedType) == false)
         {
             MessageText = "Pas assez d'or";
             return;
@@ -147,7 +157,7 @@ public partial class MainViewModel : ViewModelBase
 
     private void AddTower()
     {
-        Tower tower = engine.BuildTower(selectedRow, selectedColumn);
+        Tower tower = engine.BuildTower(selectedType, selectedRow, selectedColumn);
         towersview.Add(new TowerViewModel(tower));
         MessageText = "Tour contruite";
     }
@@ -182,6 +192,14 @@ public partial class MainViewModel : ViewModelBase
         tower.targeting = strategies[next];
 
         TargetingText = "Ciblage: " + tower.targeting.Name;
+    }
+
+    public void ChangeTowerType()
+    {
+        int index = towerFactory.Types.IndexOf(selectedType);
+        int next = (index + 1) % towerFactory.Types.Count;
+        selectedType = towerFactory.Types[next];
+        TowerTypeText = "Tour: " + selectedType + " (" + towerFactory.GetCost(selectedType) + " gold)";
     }
 
 }

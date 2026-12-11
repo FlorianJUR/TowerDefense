@@ -6,7 +6,7 @@ using TowerDefenseApp.Models;
 using TowerDefenseApp.GameLogic.Towers;
 using TowerDefenseApp.GameLogic.Economy;
 using TowerDefenseApp.GameLogic.Waves;
-using TowerDefenseApp.GameLogic.Targeting;
+using TowerDefenseApp.GameLogic.Towers.Targeting;
 
 namespace TowerDefenseApp.GameLogic.Engine;
 
@@ -24,12 +24,14 @@ public class GameEngine
     private List<Tile> path;
 
     private GameMap map;
-    private EnemyFactory factory;
+    private EnemyFactory enemyFactory;
+    private TowerFactory towerFactory;
 
-    public GameEngine(GameMap map, WaveData waves, EnemyFactory factory )
+    public GameEngine(GameMap map, WaveData waves, EnemyFactory enemyFactory, TowerFactory towerFactory)
     {
         this.map = map;
-        this.factory = factory;
+        this.enemyFactory = enemyFactory;
+        this.towerFactory = towerFactory;
         path = map.GetPath();
         Wave = new Wave(waves);
     }
@@ -44,7 +46,7 @@ public class GameEngine
         string type = Wave.Update(deltaTime);
         if (type != null)
         {
-            Enemies.Add(factory.Create(type));
+            Enemies.Add(enemyFactory.Create(type));
         }
 
         foreach (Enemy enemy in Enemies)
@@ -93,10 +95,9 @@ public class GameEngine
         return true;
     }
 
-    public bool CanAffordTower()
+    public bool CanAffordTower(string type)
     {
-        Tower model = new Tower(0, 0);
-        return Wallet.CanAfford(model.Cost);
+        return Wallet.CanAfford(towerFactory.GetCost(type));
     }
     
     public Tower GetTower(int row, int column)
@@ -108,9 +109,9 @@ public class GameEngine
         return null;
     }
 
-    public Tower BuildTower(int row, int column)
+    public Tower BuildTower(string type, int row, int column)
     {
-        Tower newTower = new Tower(row, column);
+        Tower newTower = towerFactory.Create(type, row, column);
         Wallet.Spend(newTower.Cost);
         Towers.Add(newTower);
         return newTower;

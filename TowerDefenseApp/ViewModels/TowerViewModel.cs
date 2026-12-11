@@ -9,7 +9,7 @@ public class TowerViewModel
     public double posY { get; set; }
     public double width { get; set; }
     public double height { get; set; }
-    public string color { get; set; } = "purple";
+    public string color { get; set; }
 
     // for the range
     public double rangeX { get; set; }
@@ -18,6 +18,7 @@ public class TowerViewModel
 
     public TowerViewModel(Tower tower)
     {
+        color = tower.Color;
         // for the tower dimentions
         int towerSize = 28;
         int offset = (TileViewModel.size - towerSize) / 2;

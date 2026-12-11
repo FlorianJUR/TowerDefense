@@ -22,6 +22,9 @@ public class Enemy
     private List<Tile> path;
     private int targetIndex = 1;
 
+    private double baseSpeed;
+    private double slowTimer = 0;
+
     public Enemy(List<Tile> path, EnemyDefinition definition)
     {
         this.path = path;
@@ -34,6 +37,8 @@ public class Enemy
         Color = definition.color;
         Size = definition.size;
 
+        baseSpeed = Speed;
+
         X = path[0].Column;
         Y = path[0].Row;
     }
@@ -44,6 +49,12 @@ public class Enemy
 
         Tile target = path[targetIndex];
         double step = Speed * deltaTime;
+
+        if (slowTimer > 0)
+        {
+            slowTimer = slowTimer - deltaTime;
+            if (slowTimer <= 0) Speed = baseSpeed;
+        }
 
         // actual move
         if (X < target.Column) X = X + step; 
@@ -81,4 +92,11 @@ public class Enemy
     {
         return targetIndex;
     }
+
+    public void Slow(double factor, double duration)
+    {
+        Speed = baseSpeed * factor;
+        slowTimer = duration;
+    }
+
 }
