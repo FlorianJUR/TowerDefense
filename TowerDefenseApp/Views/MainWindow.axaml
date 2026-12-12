@@ -105,7 +105,21 @@
             </ItemsControl.Styles>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Ellipse Width="{Binding size}" Height="{Binding size}" Fill="{Binding color}" />
+                    <Canvas Width="{Binding size}" Height="{Binding size}">
+                        <Ellipse Width="{Binding size}"
+                                Height="{Binding size}"
+                                Fill="{Binding color}" />
+
+                        <Rectangle Canvas.Top="-8"
+                                Width="{Binding size}"
+                                Height="{Binding healthBarHeight}"
+                                Fill="DarkRed" />
+
+                        <Rectangle Canvas.Top="-8"
+                                Width="{Binding healthBarWidth}"
+                                Height="{Binding healthBarHeight}"
+                                Fill="LimeGreen" />
+                    </Canvas>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
