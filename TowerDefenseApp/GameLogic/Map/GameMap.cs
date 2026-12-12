@@ -3,13 +3,10 @@ using TowerDefenseApp.Models;
 
 namespace TowerDefenseApp.GameLogic.Maps;
 
-// recieve tileslist from TowerDefenseApp\GameLogic\Map\LoadMap.cs
 public class GameMap
 {
     public List<Tile> tiles = new List<Tile>();
 
-
-    // search for the tile in the passed in coordonates (can't be row=-1)
     public Tile GetTile(int row, int column)
     {
         foreach (Tile tile in tiles)
@@ -19,7 +16,7 @@ public class GameMap
                 return tile;
             }
         }
-        return null; //yellow = can be null but it works
+        return null;
     }
 
     // retunrs a track or a base that is not null or already used
@@ -43,12 +40,10 @@ public class GameMap
             }
         }
 
-        // move
         while (path[path.Count - 1].Type != TileType.Base)  // go further in the paht list until we arrive at the Base 
         {
             Tile last = path[path.Count - 1];
 
-            // get the 4 surounding tiles
             Tile up = GetTile(last.Row - 1, last.Column);
             Tile down = GetTile(last.Row + 1, last.Column);
             Tile left = GetTile(last.Row, last.Column - 1);
