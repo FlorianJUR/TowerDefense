@@ -6,7 +6,6 @@ using TowerDefenseApp.Models;
 using TowerDefenseApp.GameLogic.Towers;
 using TowerDefenseApp.GameLogic.Economy;
 using TowerDefenseApp.GameLogic.Waves;
-using TowerDefenseApp.GameLogic.Towers.Targeting;
 
 namespace TowerDefenseApp.GameLogic.Engine;
 
@@ -82,7 +81,7 @@ public class GameEngine
     {
         Tile tile = map.GetTile(row, column);
         if (tile == null) return false;
-        
+
         if (tile.Type != TileType.Buildable)
         {
             return false;
