@@ -5,5 +5,5 @@ namespace TowerDefenseApp.Database;
 public interface IScoreRepository
 {
     List<ScoreEntry> Load();
-    void Add(ScoreEntry entry);
+    void Add(ScoreEntry entryScore);
 }
