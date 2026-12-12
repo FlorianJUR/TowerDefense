@@ -11,7 +11,7 @@ public class JsonScoreRepository : IScoreRepository
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "TowerDefenseApp", "scores.json");
 
-    // reads the saved scores (empty list if no file yet)
+    // reads the saved scores
     public List<ScoreEntry> Load()
     {
         if (File.Exists(filepath) == false)
@@ -36,14 +36,12 @@ public class JsonScoreRepository : IScoreRepository
         List<ScoreEntry> scores = Load();
         scores.Add(entry);
 
-        // best = highest wave reached, then least gold spent
         scores.Sort(Compare);
 
         Directory.CreateDirectory(Path.GetDirectoryName(filepath));
         File.WriteAllText(filepath, JsonSerializer.Serialize(scores));
     }
 
-    // returns a negative number if a is better than b
     private int Compare(ScoreEntry a, ScoreEntry b)
     {
         if (a.Wave != b.Wave) return b.Wave - a.Wave;
