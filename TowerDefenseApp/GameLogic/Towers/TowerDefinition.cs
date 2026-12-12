@@ -8,7 +8,7 @@ public class TowerDefinition
     public string attack { get; set; } = "single";
     public int cost { get; set; }
     public double range { get; set; }
-    public int damage { get; set; }
+    public double damage { get; set; }
     public double reload { get; set; }
     public string color { get; set; } = "Purple";
     public double effect { get; set; }

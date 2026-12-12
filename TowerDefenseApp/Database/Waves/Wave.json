@@ -50,6 +50,13 @@
         { "type": "tank", "count": 10, "delay": 1.0 },
         { "type": "fast", "count": 15, "delay": 0.8 }
       ]
+    },
+    {
+      "enemies": [
+        { "type": "tank", "count": 2, "delay": 1.5 },
+        { "type": "fast", "count": 5, "delay": 0.8 },
+        { "type": "boss", "count": 1, "delay": 4.0 }
+      ]
     }
   ]
 }

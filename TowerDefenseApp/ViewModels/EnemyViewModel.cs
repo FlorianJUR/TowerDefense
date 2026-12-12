@@ -12,12 +12,15 @@ public partial class EnemyViewModel : ObservableObject
 
     public string color { get; set; }
     public double size { get; set; }
+    public double healthBarWidth { get; set; }
+    public double healthBarHeight { get; set; } = 4;
 
     public EnemyViewModel(Enemy enemy)
     {
         this.enemy = enemy;
         color = enemy.Color;
         size = enemy.Size;
+        healthBarWidth = size * enemy.Health / enemy.MaxHealth;
         Refresh();
     }
 
