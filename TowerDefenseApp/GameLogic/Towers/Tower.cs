@@ -2,6 +2,7 @@ using TowerDefenseApp.GameLogic.Enemies;
 using System.Collections.Generic;
 using TowerDefenseApp.GameLogic.Towers.Attacks;
 using TowerDefenseApp.GameLogic.Towers.Targeting;
+using System;
 
 namespace TowerDefenseApp.GameLogic.Towers;
 
@@ -13,7 +14,7 @@ public class Tower
     public string Type;
     public int Cost;
     public double Range;
-    public int Damage;
+    public Double Damage;
     public double Reload;
     public string Color;
     public double Effect;
@@ -85,7 +86,7 @@ public class Tower
         Level = Level + 1;
         TotalSpent = TotalSpent + UpgradeCost;
 
-        Damage = Damage + 1;
+        Damage = Damage * 1.2;
         Range = Range + 0.5;
         Reload = Reload * 0.9;
     }
