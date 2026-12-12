@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace TowerDefenseApp.Database;
 
-public class JsonScoreRepository : IScoreRepository
+public class ScoreRepositoryJson : ScoreRepository
 {
     private string filepath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

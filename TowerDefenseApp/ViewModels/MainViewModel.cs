@@ -16,7 +16,7 @@ using TowerDefenseApp.Database;
 
 namespace TowerDefenseApp.ViewModels;
 
-public partial class MainViewModel : ViewModelBase
+public partial class MainViewModel : BaseViewModel
 {
     public List<TileViewModel> tilesview { get; set; } = new List<TileViewModel>();
 
@@ -39,7 +39,7 @@ public partial class MainViewModel : ViewModelBase
     private string selectedType;
     private TowerFactory towerFactory;
 
-    private IScoreRepository scoreRepository = new JsonScoreRepository();
+    private ScoreRepository scoreRepository = new ScoreRepositoryJson();
 
     [ObservableProperty] private string scoresText = "";
 

@@ -27,9 +27,9 @@ public class TileViewModel
         height = size;
 
         color = "Purple"; //default color should not appear
-        if (tile.Type == TileType.Track) color = "Brown";       // '.'
-        if (tile.Type == TileType.Buildable) color = "Green";   // 'X'
-        if (tile.Type == TileType.Spawn) color = "Red";         // 'S'
-        if (tile.Type == TileType.Base) color = "Blue";         // 'B'
+        if (tile.Type == TileType.Track) color = "Brown";
+        if (tile.Type == TileType.Buildable) color = "Green";
+        if (tile.Type == TileType.Spawn) color = "Red";
+        if (tile.Type == TileType.Base) color = "Blue";
     }
 }
