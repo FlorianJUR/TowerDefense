@@ -54,13 +54,28 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string endGameText = "";
     [ObservableProperty] private string targetingText = "Ciblage: Proche";
     [ObservableProperty] private string towerTypeText = "Tour: basique";
+    [ObservableProperty] private bool isGameOver = false;
 
     public MainViewModel()
     {
-        // take the Map1.json file copied in the executable folder
+        // created once: tower definitions never change between games
+        string towersPath = Path.Combine(AppContext.BaseDirectory, "Database", "TowersType", "TowerType.json");
+        towerFactory = new TowerFactory(towersPath);
+        selectedType = towerFactory.Types[0];
+
+        timer.Interval = TimeSpan.FromMilliseconds(16);
+        timer.Tick += OnTick;
+
+        ShowScores();
+        StartGame();
+    }
+
+    public void StartGame()
+    {
+        timer.Stop();
+
         string path = Path.Combine(AppContext.BaseDirectory, "Database", "Maps", "Map1.json");
-        LoadMap loader = new LoadMap();
-        GameMap map = loader.Load(path);
+        GameMap map = new LoadMap().Load(path);
 
         string wavesPath = Path.Combine(AppContext.BaseDirectory, "Database", "Waves", "Wave.json");
         WaveData waves = new LoadWave().Load(wavesPath);
@@ -68,30 +83,24 @@ public partial class MainViewModel : ViewModelBase
         string enemiesPath = Path.Combine(AppContext.BaseDirectory, "Database", "EnemiesType", "EnemyType.json");
         EnemyFactory enemyFactory = new EnemyFactory(enemiesPath, map.GetPath());
 
-        string towersPath = Path.Combine(AppContext.BaseDirectory, "Database", "TowersType", "TowerType.json");
-        towerFactory = new TowerFactory(towersPath);
-        selectedType = towerFactory.Types[0];
+        engine = new GameEngine(map, waves, enemyFactory, towerFactory);   // towerFactory reused
 
-        engine = new GameEngine(map, waves, enemyFactory, towerFactory);
+        tilesview.Clear();
+        towersview.Clear();
+        enemiesview.Clear();
 
-
-        
         foreach (Tile tile in map.tiles)
         {
             tilesview.Add(new TileViewModel(tile));
         }
 
-        foreach (Tower tower in engine.Towers)
-        {
-            towersview.Add(new TowerViewModel(tower));
-        }
+        IsTileSelected = false;
+        EndGameText = "";
+        IsGameOver = false;
 
-        // start the game loop 1s/60fps = 16ms
-        ShowScores();
-        timer.Interval = TimeSpan.FromMilliseconds(16);
-        timer.Tick += OnTick;
         timer.Start();
     }
+
     public void OnTick(object? sender, EventArgs e)
     {
         engine.Update(0.016);
@@ -104,6 +113,7 @@ public partial class MainViewModel : ViewModelBase
         {
             timer.Stop();
             SaveScore();
+            IsGameOver = true;
         }
 
         enemiesview.Clear();
