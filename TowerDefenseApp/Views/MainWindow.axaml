@@ -118,7 +118,7 @@
         <TextBlock Text="{Binding HealthText}"
                 FontSize="20"
                 HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
+                VerticalAlignment="Top"
                 Margin="10" />
     <!--gold-->
         <TextBlock Text="{Binding GoldText}"
@@ -175,20 +175,35 @@
                     TextWrapping="Wrap"
                     TextAlignment="Right" />
 
-            <Button Content="AMELIORER" 
-                    FontSize="18"
-                    Width="150" 
-                    Height="40"
-                    HorizontalAlignment="Right" 
-                    Click="OnUpgradeClicked" />
-
-            <Button Content="VENDRE" 
-                    FontSize="18" 
-                    Width="150" 
-                    Height="40"
-                    HorizontalAlignment="Right" 
-                    Click="OnSellClicked" />
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="5">
+                <Button Content="AMELIORER" 
+                        FontSize="18"
+                        Width="150" 
+                        Height="40"
+                        Click="OnUpgradeClicked" />
+                <Button Content="VENDRE" 
+                        FontSize="18" 
+                        Width="150" 
+                        Height="40"
+                        Click="OnSellClicked" />
+            </StackPanel>
         </StackPanel>
+    <!--score-->
+        <ScrollViewer HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Width="350"
+                    Height="100"
+                    Margin="10"
+                    Background="#88000000"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Auto">
+            <TextBlock Text="{Binding ScoresText}"
+                    FontSize="14"
+                    Foreground="White"
+                    Margin="5" />
+        </ScrollViewer>
     <!--endgame message-->
         <TextBlock Text="{Binding EndGameText}"
                 FontSize="64"

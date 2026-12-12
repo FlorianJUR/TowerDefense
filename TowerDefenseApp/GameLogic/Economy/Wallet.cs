@@ -4,6 +4,7 @@ public class Wallet
 {
     // current gold
     public int Gold = 100;
+    public int TotalSpent;
 
     public bool CanAfford(int price)
     {
@@ -13,6 +14,7 @@ public class Wallet
     public void Spend(int price)
     {
         Gold = Gold - price;
+        TotalSpent = TotalSpent + price;
     }
     
     public void Earn(int amount)

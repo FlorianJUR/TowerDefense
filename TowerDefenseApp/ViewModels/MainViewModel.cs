@@ -11,6 +11,7 @@ using System.Collections.ObjectModel;
 using TowerDefenseApp.GameLogic.Waves;
 using TowerDefenseApp.GameLogic.Enemies;
 using TowerDefenseApp.GameLogic.Towers.Targeting;
+using TowerDefenseApp.Database;
 
 
 namespace TowerDefenseApp.ViewModels;
@@ -38,14 +39,18 @@ public partial class MainViewModel : ViewModelBase
     private string selectedType;
     private TowerFactory towerFactory;
 
+    private IScoreRepository scoreRepository = new JsonScoreRepository();
+
+    [ObservableProperty] private string scoresText = "";
+
     [ObservableProperty] private bool isTileSelected = false;
     [ObservableProperty] private double selectedX;
     [ObservableProperty] private double selectedY;
     [ObservableProperty] private string messageText = "Click sur une case verte pour construire une tour";
 
     [ObservableProperty] private string goldText = "Or : 100";
-    [ObservableProperty] private string timeText = "Temps : 0.0 s";
-    [ObservableProperty] private string healthText = "Base : 10 PV";
+    [ObservableProperty] private string timeText;
+    [ObservableProperty] private string healthText;
     [ObservableProperty] private string endGameText = "";
     [ObservableProperty] private string targetingText = "Ciblage: Proche";
     [ObservableProperty] private string towerTypeText = "Tour: basique";
@@ -82,6 +87,7 @@ public partial class MainViewModel : ViewModelBase
         }
 
         // start the game loop 1s/60fps = 16ms
+        ShowScores();
         timer.Interval = TimeSpan.FromMilliseconds(16);
         timer.Tick += OnTick;
         timer.Start();
@@ -90,14 +96,14 @@ public partial class MainViewModel : ViewModelBase
     {
         engine.Update(0.016);
         GoldText = "Or : " + engine.Wallet.Gold;
-        TimeText = "Temps : " + engine.time.ToString("F1") + " s | Vague " + engine.Wave.WaveNumber;
-        HealthText = "Base : " + engine.gamebase.Health + " PV";
+        TimeText = "Temps : " + engine.time.ToString("F1") + " s, Vague " + engine.Wave.WaveNumber + ", Base : " + engine.gamebase.Health + " PV";
 
         if (engine.State == GameState.Won) EndGameText = "VICTOIRE";
         if (engine.State == GameState.Lost) EndGameText = "DÉFAITE: Base détruite";
         if (engine.State != GameState.Playing)
         {
             timer.Stop();
+            SaveScore();
         }
 
         enemiesview.Clear();
@@ -256,5 +262,32 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
+    private void SaveScore()
+    {
+        ScoreEntry entryScore = new ScoreEntry();
+        entryScore.Wave = engine.Wave.WaveNumber;
+        entryScore.GoldSpent = engine.Wallet.TotalSpent;
+        entryScore.Date = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+
+        if (engine.State == GameState.Won) entryScore.Result = "Victoire";
+        else entryScore.Result = "Défaite";
+
+        scoreRepository.Add(entryScore);
+        ShowScores();
+    }
+
+    private void ShowScores()
+    {
+        List<ScoreEntry> scores = scoreRepository.Load();
+        string text = "Meilleurs scores:\n";
+
+        for (int i = 0; i < scores.Count; i++)
+        {
+            ScoreEntry s = scores[i];
+            text = text + (i + 1) + ". Vague " + s.Wave + ", " + s.Result
+                + ", " + s.GoldSpent + " or, " + s.Date + "\n";
+        }
+        ScoresText = text;
+    }
 
 }
