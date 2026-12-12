@@ -30,7 +30,7 @@
     {
       "type": "boss",
       "health": 100,
-      "speed": 2,
+      "speed": 3,
       "reward": 150,
       "damage": 100,
       "color": "Navy",
