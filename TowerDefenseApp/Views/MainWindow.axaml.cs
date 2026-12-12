@@ -45,4 +45,9 @@ public partial class MainWindow : Window
     {
         ((MainViewModel)DataContext).SellSelectedTower();
     }
+    private void OnRestartClicked(object? sender, RoutedEventArgs e)
+    {
+        ((MainViewModel)DataContext).StartGame();
+    }
+
 }

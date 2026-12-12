@@ -204,14 +204,25 @@
                     Foreground="White"
                     Margin="5" />
         </ScrollViewer>
-    <!--endgame message-->
+    <!--endgame message/button-->
+        <Button Content="REJOUER"
+                FontSize="32"
+                Width="220"
+                Height="80"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                IsVisible="{Binding IsGameOver}"
+                Click="OnRestartClicked" />
+
         <TextBlock Text="{Binding EndGameText}"
                 FontSize="64"
                 FontWeight="Bold"
                 Foreground="Black"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Margin="10"
+                VerticalAlignment="Top"
+                Margin="100"
                 IsHitTestVisible="False" />
     </Grid>
 </Window>
