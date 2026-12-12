@@ -81,6 +81,8 @@ public class GameEngine
     public bool CanBuild(int row, int column)
     {
         Tile tile = map.GetTile(row, column);
+        if (tile == null) return false;
+        
         if (tile.Type != TileType.Buildable)
         {
             return false;
