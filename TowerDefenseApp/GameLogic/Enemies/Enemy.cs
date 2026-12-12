@@ -11,12 +11,13 @@ public class Enemy
     public double Y;
     public double Speed;
     public int GoldReward;
-    public int Health;
+    public double Health;
     public string Type;
-    public int Damage;
+    public double Damage;
     public string Color;
     public double Size;
-
+    public bool ImmuneToSlow;
+    public double MaxHealth;
     public bool ReachedBase = false;
     public bool EnemyDead = false;
     private List<Tile> path;
@@ -36,8 +37,10 @@ public class Enemy
         Damage = definition.damage;
         Color = definition.color;
         Size = definition.size;
+        ImmuneToSlow = definition.immuneToSlow;
 
         baseSpeed = Speed;
+        MaxHealth = Health;
 
         X = path[0].Column;
         Y = path[0].Row;
@@ -76,7 +79,7 @@ public class Enemy
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(double damage)
     {
         Health = Health - damage;
 
@@ -95,6 +98,7 @@ public class Enemy
 
     public void Slow(double factor, double duration)
     {
+        if (ImmuneToSlow) return;
         Speed = baseSpeed * factor;
         slowTimer = duration;
     }
