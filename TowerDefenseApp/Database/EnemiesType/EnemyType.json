@@ -4,7 +4,7 @@
       "type": "normal",
       "health": 5,
       "speed": 2,
-      "reward": 20,
+      "reward": 10,
       "damage": 20,
       "color": "Orange",
       "size": 20
@@ -13,7 +13,7 @@
       "type": "fast",
       "health": 2,
       "speed": 4,
-      "reward": 15,
+      "reward": 5,
       "damage": 5,
       "color": "Yellow",
       "size": 14
@@ -22,10 +22,20 @@
       "type": "tank",
       "health": 15,
       "speed": 1,
-      "reward": 30,
+      "reward": 15,
       "damage": 15,
       "color": "DarkRed",
       "size": 26
+    },
+    {
+      "type": "boss",
+      "health": 100,
+      "speed": 2,
+      "reward": 150,
+      "damage": 100,
+      "color": "Navy",
+      "size": 30,
+      "immuneToSlow": true
     }
   ]
 }
