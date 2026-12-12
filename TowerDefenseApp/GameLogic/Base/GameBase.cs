@@ -3,10 +3,10 @@ namespace TowerDefenseApp.GameLogic.Base;
 public class GameBase
 {
 
-    public int Health = 100;
+    public double Health = 100;
     public bool IsDestroyed = false;
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(double damage)
     {
         Health = Health - damage;
 

@@ -14,7 +14,7 @@ public class Tower
     public string Type;
     public int Cost;
     public double Range;
-    public Double Damage;
+    public double Damage;
     public double Reload;
     public string Color;
     public double Effect;
