@@ -29,7 +29,7 @@
     },
     {
       "type": "boss",
-      "health": 100,
+      "health": 60,
       "speed": 3,
       "reward": 150,
       "damage": 100,
@@ -39,7 +39,7 @@
     },
     {
       "type": "fly",
-      "health": 4,
+      "health": 3,
       "speed": 2,
       "reward": 20,
       "damage": 10,
