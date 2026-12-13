@@ -12,6 +12,7 @@ public class EnemyDefinition
     public string color { get; set; } = "Black";
     public double size { get; set; } = 20;
     public bool immuneToSlow { get; set; }
+    public string movement { get; set; } = "path";
 }
 
 public class EnemyData

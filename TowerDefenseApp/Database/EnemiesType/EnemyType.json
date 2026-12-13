@@ -29,13 +29,23 @@
     },
     {
       "type": "boss",
-      "health": 100,
+      "health": 60,
       "speed": 3,
       "reward": 150,
       "damage": 100,
       "color": "Navy",
       "size": 30,
       "immuneToSlow": true
+    },
+    {
+      "type": "fly",
+      "health": 3,
+      "speed": 2,
+      "reward": 20,
+      "damage": 10,
+      "color": "LightBlue",
+      "size": 16,
+      "movement": "flying"
     }
   ]
 }
