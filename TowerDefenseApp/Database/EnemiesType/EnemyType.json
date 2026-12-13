@@ -36,6 +36,16 @@
       "color": "Navy",
       "size": 30,
       "immuneToSlow": true
+    },
+    {
+      "type": "fly",
+      "health": 4,
+      "speed": 2,
+      "reward": 20,
+      "damage": 10,
+      "color": "LightBlue",
+      "size": 16,
+      "movement": "flying"
     }
   ]
 }
