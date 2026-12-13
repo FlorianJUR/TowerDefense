@@ -12,7 +12,7 @@ public class GameBase
 
         if (Health <= 0)
         {
-            IsDestroyed = true; // later : end the game
+            IsDestroyed = true;
         }
     }
 }
