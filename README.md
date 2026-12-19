@@ -6,13 +6,13 @@ towers with the gold you earn by killing enemies, and survive every wave.
 
 - Full report (in French): [`Rapport.md`](Rapport.md)
 
-## Requirements
+## How to run tests
 
-| Tool                                              | Version |
-| ------------------------------------------------- | ------- |
-| [.NET SDK](https://dotnet.microsoft.com/download) | 10.0    |
+```bash
+dotnet test
+```
 
-(developed on Windows)
+Expected 20 passed and 0 failed
 
 ## How to run
 
