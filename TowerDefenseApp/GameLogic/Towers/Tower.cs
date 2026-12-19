@@ -94,7 +94,7 @@ public class Tower
     // 70% of invested gold
     public int SellPrice()
     {
-        return (int)(TotalSpent * 0.7);
+        return (int)System.Math.Round(TotalSpent * 0.7);
     }
 
 }

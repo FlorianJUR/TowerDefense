@@ -38,6 +38,11 @@ public class EnemyFactory
 
     public Enemy Create(string type)
     {
+        if (definitions.ContainsKey(type) == false)
+        {
+            throw new System.Exception("Unknown enemy type: " + type);
+        }
+
         EnemyDefinition definition = definitions[type];
 
         if (movements.ContainsKey(definition.movement) == false)
