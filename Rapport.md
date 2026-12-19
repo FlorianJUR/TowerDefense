@@ -14,7 +14,7 @@ Must contain:
 
 ## Features
 
-- 3 tower types: **basic** (single shot), **area** (splash damage), **slow** (slows enemies)
+- 3 types de tours: **basic** (single shot), **area** (splash damage), **slow** (slows enemies)
 - Build, **upgrade** (max to level 3) and **sell** (70 % refund) towers, with a gold economy
 - 5 enemy types: **normal**, **fast**, **tank**, **flyer** (flies straight to the base) and a **boss**
 - 3 targeting strategies, changeable per tower during the game: **Closest**, **Strongest**, **Weakest**

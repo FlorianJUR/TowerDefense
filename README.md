@@ -4,7 +4,7 @@ A real-time Tower Defense game built for the 2026 Q1 C# project (3BE).
 Enemies follow a path from the **spawn** tile to your **base**. Build, upgrade and sell
 towers with the gold you earn by killing enemies, and survive every wave.
 
-- Full report (diagrams, design patterns, SOLID, extensibility): [`Report.md`](Report.md)
+- Full report (in French): [`Rapport.md`](Rapport.md)
 
 ## Requirements
 
