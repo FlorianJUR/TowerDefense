@@ -287,12 +287,46 @@ classDiagram
 Les trois interfaces (`MovementStrat`, `AttackStrat`, `TargetingStrat`) regroupent les comportements qui peuvent être interchangeables. Les deux "Factories" permettent de créer les objets tours et enemies à partir des fichiers `.json`.
 Les `ViewModels` constituent le seul lien entre la logique du jeu et la fenêtre (interface utilisateur).
 
+## 4. Diagramme de séquence
+
+Lors de la construction d'une tour.
+
+```mermaid
+sequenceDiagram
+    actor P as Player
+    participant V as MainWindow
+    participant VM as MainViewModel
+    participant Eng as GameEngine
+    participant TF as TowerFactory
+    participant W as Wallet
+
+    P->>V: click on a tile
+    V->>VM: SelectTile(tile)
+    P->>V: click BUILD
+    V->>VM: BuildTower()
+    VM->>Eng: CanBuild(row, column)
+    Eng-->>VM: true / false
+    VM->>Eng: CanAffordTower(type)
+    Eng-->>VM: true / false
+    alt cannot build or not enough gold
+        VM-->>V: message ("Terrain inconstructible" / "Pas assez d'or")
+    else
+        VM->>Eng: BuildTower(type, row, column)
+        Eng->>TF: Create(type, row, column)
+        TF-->>Eng: new Tower
+        Eng->>W: Spend(cost)
+        Eng-->>VM: Tower
+        VM->>VM: towersview.Add(new TowerViewModel)
+        VM-->>V: message "Tour construite"
+    end
+```
+
 Must contain:
 
 - Introduction with a general context OK
 - Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...) OK
 - Class diagramme OK
-- Sequence diagramme
+- Sequence diagramme OK (que tours)
 - Activity diagramme
 - Description (must be justify) of at least 2 design pattterns and the problemes they resolve
 - Description (must be justify) of at least 2 SOLID principles and the problemes they resolve
