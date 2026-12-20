@@ -366,7 +366,7 @@ flowchart TD
 
 ### Strategy Pattern
 
-J'ai utilisé un patterne de stratégie avec des interfaces sur le ciblage, l'attaque et le déplacement.
+J'ai utilisé un pattern de stratégie avec des interfaces sur le ciblage, l'attaque et le déplacement.
 
 | Stratégie   | Interface      | Implémentations                                        | Utilisée par |
 | ----------- | -------------- | ------------------------------------------------------ | ------------ |
@@ -416,7 +416,7 @@ Avantages:
 
 ### MVVM et Repository
 
-J'utilise aussi le patterne **_MVVM_**, qui garde `GameLogic` sans aucune référence à Avalonia, comme ça je peux tester le code C# uniquement.
+J'utilise aussi le pattern **_MVVM_**, qui garde `GameLogic` sans aucune référence à Avalonia, comme ça je peux tester le code C# uniquement.
 
 J'utilise également une **_Repository_** avec `ScoreRepository`, qui cache le fichier `scores.json` au jeu.
 
@@ -473,14 +473,10 @@ Si nous utilisons une attaque "single" ou "area" déjà defini, je peux ajouter 
 
 Le bouton `TYPE DE TOUR` va parcourir tous les types de tour définis dans le fichier `TowerType.json`. Je pourrais ainsi choisir cette tour et la placer dans le jeu.
 
-Must contain:
+## 9. Conclusion
 
-- Introduction with a general context OK
-- Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...) OK
-- Class diagramme OK
-- Sequence diagramme OK (que tours)
-- Activity diagramme OK
-- Description (must be justify) of at least 2 design pattterns and the problemes they resolve OK
-- Description (must be justify) of at least 2 SOLID principles and the problemes they resolve OK
-- A extensibility demonstration : how to add a new tower/enemy type OK
-- Conclusion
+Le Tower Defense est complet et jouable, comprenant une carte et des vagues définies dans des fichiers, trois types de tours avec des fonctionnalités de construction, d'amélioration et de vente, ainsi que cinq types d'ennemis (dont un ennemi volant et un boss). Le jeu intègre également un système de points de vie pour la base, des conditions de victoire et de défaite, des stratégies de ciblage modifiables pendant la partie et une sauvegarde persistante des scores.
+
+La logique du jeu est couverte par 20 tests unitaires (`dotnet test`), qui couvres les contionnalitées les plus importantes comme le porte-feuille, les enemies et la logique du `GameEngine`. L'architecture MVVM a permis de maintenir la logique du jeu indépendante d'Avalonia, rendant ainsi possibles les tests unitaires.
+
+Le principal objectif du projet est le développement d'une architecture qui facilite évoluer et l'enrichissement du jeu. Grâce au `Strategy Patterns` pour gérer les comportements, à `Factory` pour la création des objets et aux fichiers `.json` pour définir le contenu du jeu, l'ajout d'un nouvel ennemi, d'une nouvelle tour ou d'un boss n'a nécessité aucune modification du code C# existant.
