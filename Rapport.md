@@ -25,7 +25,7 @@ Contraintes a respecté lors de la conception:
 - Les cartes peuvent être modifiées dans `Map1.json`, de nouveaux ennemis peuvent être créés dans `EnemyType.json`, de nouvelles tours dans `TowerType.json` et de nouvelles vagues dans `Wave.json`.
 - Les scores sont sauvés dans `scores.json` dans `%AppData%`, en dehors des fichiers contenant le code car il est mis à jour pedant la partie.
 
-## Fonctionnalité supplémentaire : Le Boss
+## 2. Fonctionnalité supplémentaire : Le Boss
 
 J'ai choisi d'intégrer un boss car, grâce à notre architecture, il est défini uniquement dans le `EnemyType.json`. Aucune nouvelle classe n'est nécessaire, cela prouve l'extenssiblitié du projet
 
@@ -59,11 +59,239 @@ Dans `Enemy.cs`
     }
 ```
 
+Le joueur doit donc économiser son or et améliorer les tours spécialisées dans les dégâts, car le ralentissement est inutile contre cet ennemi.
+
+## 3. Diagramme de classe
+
+```mermaid
+classDiagram
+    direction LR
+
+    class GameEngine {
+        +double time
+        +List~Enemy~ Enemies
+        +List~Tower~ Towers
+        +Wallet Wallet
+        +GameBase gamebase
+        +Wave Wave
+        +GameState State
+        +Update(deltaTime)
+        +CanBuild(row, column) bool
+        +BuildTower(type, row, column) Tower
+        +UpgradeTower(tower)
+        +SellTower(tower)
+        +GetTower(row, column) Tower
+    }
+
+    class GameMap {
+        +List~Tile~ tiles
+        +GetTile(row, column) Tile
+        +GetPath() List~Tile~
+    }
+    class Tile {
+        +int Row
+        +int Column
+        +TileType Type
+    }
+    class TileType {
+        <<enumeration>>
+        Track
+        Buildable
+        Spawn
+        Base
+    }
+    class LoadMap {
+        +Load(filepath) GameMap
+    }
+
+    class Wave {
+        +int WaveNumber
+        +bool AllSpawned
+        +Update(deltaTime) string
+    }
+    class LoadWave {
+        +Load(filepath) WaveData
+    }
+
+    class Wallet {
+        +int Gold
+        +int TotalSpent
+        +CanAfford(price) bool
+        +Spend(price)
+        +Earn(amount)
+    }
+    class GameBase {
+        +int Health
+        +bool IsDestroyed
+        +TakeDamage(damage)
+    }
+    class GameState {
+        <<enumeration>>
+        Playing
+        Won
+        Lost
+    }
+
+    class Enemy {
+        +double X
+        +double Y
+        +double Speed
+        +int Health
+        +int MaxHealth
+        +int GoldReward
+        +int Damage
+        +bool ReachedBase
+        +bool EnemyDead
+        +Update(deltaTime)
+        +TakeDamage(damage)
+        +Slow(factor, duration)
+    }
+    class EnemyFactory {
+        -Dictionary definitions
+        -Dictionary movements
+        +Create(type) Enemy
+    }
+    class EnemyDefinition {
+        +string type
+        +int health
+        +double speed
+        +int reward
+        +int damage
+        +string movement
+    }
+    class MovementStrat {
+        <<interface>>
+        +Move(enemy, deltaTime)
+    }
+    class PathMovement
+    class FlyingMovement
+
+    class Tower {
+        +int Row
+        +int Column
+        +double Range
+        +int Damage
+        +double Reload
+        +int Level
+        +TargetingStrat targeting
+        +Update(deltaTime, enemies)
+        +CanUpgrade() bool
+        +Upgrade()
+        +SellPrice() int
+        +InRange(enemy) bool
+    }
+    class TowerFactory {
+        -Dictionary definitions
+        -Dictionary attacks
+        +Types List~string~
+        +Create(type, row, column) Tower
+        +GetCost(type) int
+    }
+    class TowerDefinition {
+        +string type
+        +string attack
+        +int cost
+        +double range
+        +int damage
+        +double reload
+    }
+    class AttackStrat {
+        <<interface>>
+        +Fire(tower, target, enemies)
+    }
+    class SingleAttack
+    class AreaAttack
+    class SlowAttack
+    class TargetingStrat {
+        <<interface>>
+        +string Name
+        +Choose(tower, enemies) Enemy
+    }
+    class ClosestTargeting
+    class StrongestTargeting
+    class WeakestTargeting
+
+    class ScoreRepository {
+        <<interface>>
+        +Load() List~ScoreEntry~
+        +Add(entry)
+    }
+    class ScoreRepositoryJson
+    class ScoreEntry {
+        +int Wave
+        +string Result
+        +int GoldSpent
+        +string Date
+    }
+
+    class MainViewModel {
+        +ObservableCollection towersview
+        +ObservableCollection enemiesview
+        +StartGame()
+        +SelectTile(tile)
+        +BuildTower()
+        +UpgradeSelectedTower()
+        +SellSelectedTower()
+        +ChangeTargeting()
+        +OnTick()
+    }
+    class TileViewModel
+    class TowerViewModel
+    class EnemyViewModel
+    class MainWindow
+
+    GameEngine *-- Wallet
+    GameEngine *-- GameBase
+    GameEngine *-- Wave
+    GameEngine o-- Tower
+    GameEngine o-- Enemy
+    GameEngine --> GameState
+    GameEngine --> EnemyFactory
+    GameEngine --> TowerFactory
+    GameEngine --> GameMap
+
+    GameMap o-- Tile
+    Tile --> TileType
+    LoadMap ..> GameMap : creates
+    LoadWave ..> Wave : data for
+
+    EnemyFactory ..> Enemy : creates
+    EnemyFactory ..> EnemyDefinition : reads
+    Enemy --> MovementStrat
+    MovementStrat <|.. PathMovement
+    MovementStrat <|.. FlyingMovement
+
+    TowerFactory ..> Tower : creates
+    TowerFactory ..> TowerDefinition : reads
+    Tower --> TargetingStrat
+    Tower --> AttackStrat
+    AttackStrat <|.. SingleAttack
+    AttackStrat <|.. AreaAttack
+    AttackStrat <|.. SlowAttack
+    TargetingStrat <|.. ClosestTargeting
+    TargetingStrat <|.. StrongestTargeting
+    TargetingStrat <|.. WeakestTargeting
+
+    ScoreRepository <|.. ScoreRepositoryJson
+    ScoreRepositoryJson ..> ScoreEntry
+
+    MainViewModel --> GameEngine
+    MainViewModel --> ScoreRepository
+    MainViewModel o-- TileViewModel
+    MainViewModel o-- TowerViewModel
+    MainViewModel o-- EnemyViewModel
+    MainWindow ..> MainViewModel : binds to
+```
+
+`GameEngine` constitue l'élément central du jeu (gestion de l'argent, de la base, des vagues, des tours et des ennemis).
+Les trois interfaces (`MovementStrat`, `AttackStrat`, `TargetingStrat`) regroupent les comportements qui peuvent être interchangeables. Les deux "Factories" permettent de créer les objets tours et enemies à partir des fichiers `.json`.
+Les `ViewModels` constituent le seul lien entre la logique du jeu et la fenêtre (interface utilisateur).
+
 Must contain:
 
 - Introduction with a general context OK
 - Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...) OK
-- Class diagramme
+- Class diagramme OK
 - Sequence diagramme
 - Activity diagramme
 - Description (must be justify) of at least 2 design pattterns and the problemes they resolve
