@@ -12,7 +12,7 @@ Contraintes a respecté lors de la conception:
 - Il doit être possible d'ajouter de nouvelles tours, de nouveaux ennemis, de nouvelles vagues ou de nouvelles cartes sans modifier le code existant.
 - Au moins deux patrons de conception (design patterns) doivent être utilisés, ainsi que les principes SOLID.
 
-## Contenu
+### Contenu
 
 - 3 types de tours : basic (tir sur une seule cible), area (dégâts de zone) et slow (ralentit les ennemis).
 - Possibilité de construire, améliorer (jusqu'au niveau 3) et vendre des tours (remboursement de 70 % du prix), avec un système économique basé sur l'or.
@@ -50,13 +50,13 @@ Il apparaît seul à la fin de la dernière vague (`Wave.json`, vague 11). Il se
 
 Dans `Enemy.cs`
 
-```C#
-    public void Slow(double factor, double duration)
-    {
-        if (ImmuneToSlow) return;
-        Speed = baseSpeed * factor;
-        slowTimer = duration;
-    }
+```csharp
+public void Slow(double factor, double duration)
+{
+    if (ImmuneToSlow) return;
+    Speed = baseSpeed * factor;
+    slowTimer = duration;
+}
 ```
 
 Le joueur doit donc économiser son or et améliorer les tours spécialisées dans les dégâts, car le ralentissement est inutile contre cet ennemi.
@@ -364,7 +364,7 @@ flowchart TD
 
 ## 6. Design Patterns
 
-### Strategy Pattern
+### 6.1. Strategy Pattern
 
 J'ai utilisé un pattern de stratégie avec des interfaces sur le ciblage, l'attaque et le déplacement.
 
@@ -378,7 +378,7 @@ Au départ, mes classes décidaient tout elles-mêmes. `Tower.Update` tirait tou
 
 Pour remédier à ce problème, j'ai déplacé chaque comportement dans sa propre petite classe, derrière une interface. `Tower` et `Enemy` ne décident plus comment faire. Ils appellent seulement le comportement qu'on leur a donné.
 
-```C#
+```csharp
 Enemy target = targeting.Choose(this, enemies);
 if (target != null)
 {
@@ -395,7 +395,7 @@ Avantages:
 - **Simple à partager** : les stratégies ne gardent aucune donnée, donc un seul objet peut être
   utilisé par toutes les tours.
 
-### Factory pattern
+### 6.2. Factory pattern
 
 `EnemyFactory.Create(type)` et `TowerFactory.Create(type, row, column)` construisent les objets à partir des définitions lues dans les fichiers `TowerType.json` et `EnemyType.json`.
 
@@ -403,7 +403,7 @@ Sans "factory", `GameEngine` devrait savoir construire chaque ennemi et chaque t
 
 Par exempls, pour la tour `"slow"`, la "factory" lit ses informations dans `TowerType.json` (coût, portée, recharge...). Elle lit aussi le mot `"attack": "slow"` et donne à la tour le bon comportement : `SlowAttack`. Le code qui demande une tour n'a rien à écrire.
 
-```C#
+```csharp
 TowerDefinition definition = definitions[type];
 return new Tower(row, column, definition, attacks[definition.attack]);
 ```
@@ -414,7 +414,7 @@ Avantages:
 - **Facile à étendre** : un nouveau type est seulement à créer dans `TowerType.json` ou `EnemyType.json`.
 - **Lien avec Strategy Pattern** : la factory donne aussi la bonne Strategy (déplacement ou attaque) aux nouvaux objets.
 
-### MVVM et Repository
+### 6.3. MVVM et Repository
 
 J'utilise aussi le pattern **_MVVM_**, qui garde `GameLogic` sans aucune référence à Avalonia, comme ça je peux tester le code C# uniquement.
 
@@ -424,7 +424,7 @@ J'utilise également une **_Repository_** avec `ScoreRepository`, qui cache le f
 
 Rappel: **S**ingle Responability, **O**pen/Closed, **L**iskov Substitution, **I**nterface Segregation et **D**ependency Inversion
 
-### Open / Closed
+### 7.1. Open / Closed
 
 Le principe établi que le code est ouvert à l'extension mais fermé à la modification du code existant.
 
@@ -439,7 +439,7 @@ Ici, le contenu (types d'ennemis, de tours, vagues) du jeu est défini sous form
 | Une nouvelle vague                  | Modifier ou ajouter `Wave.json`                                   | Aucun                                        |
 | Une nouvelle attaque ou déplacement | Créer une nouvelle classe implémentant l'interface correspondante | Une ligne d'enregistrement dans la "factory" |
 
-## Dependency Inversion
+### 7.2. Dependency Inversion
 
 Selon le principe, une classe ne doit pas dépendre directement d'une autre classe précise, mais plutôt d'une interface qui définit ce qu'elle doit faire.
 
@@ -480,3 +480,15 @@ Le Tower Defense est complet et jouable, comprenant une carte et des vagues déf
 La logique du jeu est couverte par 20 tests unitaires (`dotnet test`), qui couvres les contionnalitées les plus importantes comme le porte-feuille, les enemies et la logique du `GameEngine`. L'architecture MVVM a permis de maintenir la logique du jeu indépendante d'Avalonia, rendant ainsi possibles les tests unitaires.
 
 Le principal objectif du projet est le développement d'une architecture qui facilite évoluer et l'enrichissement du jeu. Grâce au `Strategy Patterns` pour gérer les comportements, à `Factory` pour la création des objets et aux fichiers `.json` pour définir le contenu du jeu, l'ajout d'un nouvel ennemi, d'une nouvelle tour ou d'un boss n'a nécessité aucune modification du code C# existant.
+
+## 10. Utilisation de l'IA
+
+Ce projet à été réalisé par Florian Jurquet, avec l'assistance du Large Language Model Claude by Anthorpic dans sa version gratuite (2026).
+L'intelligence artificielle a été utilisée comme outil dans les domaines suivants:
+
+- Compréhension du projet: aide à la compréhension de l'architecture et de la structure générale du projet.
+- Tests unitaires: l'IA a réalisé les tests dans le projet `TowerDefenseApp.Tests`.
+- Débogage: relacture du code dans le cas d'erreurs durant le développement du projet.
+- Rédaction du rapport: reformulation de certains paragraphes et a réalisé des diagrammes Mermaid (supervisé par moi même).
+
+Je tiens à préciser que l'ensemble du travail a été réalisé sous ma supervision. Aucune tâche n'a été automatisée ou exécutée de manière autonome par une intelligence artificielle.
