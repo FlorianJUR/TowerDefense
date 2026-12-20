@@ -321,13 +321,54 @@ sequenceDiagram
     end
 ```
 
+## 5. Diagramme d'activité
+
+```mermaid
+flowchart TD
+    Start([Lancement du jeu]) --> Load[Chargement de la carte, des vagues et des définitions d'ennemis et de tours]
+    Load --> Init[Création d'un nouveau GameEngine<br/>or, vie de la base et vagues réinitialisés]
+    Init --> Loop{État = En cours ?}
+
+    Loop -- oui --> Tick[Tick du timer : Update deltaTime]
+    Tick --> Spawn{La vague indique<br/>qu'un ennemi est attendu ?}
+    Spawn -- oui --> Create[EnemyFactory crée l'ennemi]
+    Spawn -- non --> Move
+    Create --> Move[Déplacement de chaque ennemi<br/>chemin ou vol]
+    Move --> Shoot[Chaque tour : choisit une cible<br/>et tire si rechargée]
+    Shoot --> Clean[Traitement des ennemis]
+
+    Clean --> Dead{Ennemi mort ?}
+    Dead -- oui --> Gold[Le joueur gagne la récompense]
+    Dead -- non --> Arrived{Ennemi arrivé<br/>à la base ?}
+    Arrived -- oui --> Damage[La base subit les dégâts de l'ennemi]
+    Arrived -- non --> Check
+    Gold --> Check
+    Damage --> Check
+
+    Check{Base détruite ?}
+    Check -- oui --> Lost[État = Défaite]
+    Check -- non --> AllDone{Tous les ennemis envoyés<br/>et aucun en vie ?}
+    AllDone -- oui --> Won[État = Victoire]
+    AllDone -- non --> Display[Le ViewModel rafraîchit l'écran]
+    Display --> Input{Action du joueur ?}
+    Input -- construire / améliorer / vendre / ciblage --> Rules[Le moteur vérifie l'or et les règles]
+    Rules --> Loop
+    Input -- aucune --> Loop
+
+    Lost --> Save[Arrêt du timer et sauvegarde du score]
+    Won --> Save
+    Save --> End{Clic sur REJOUER ?}
+    End -- oui --> Init
+    End -- non --> Quit([Fermeture du jeu])
+```
+
 Must contain:
 
 - Introduction with a general context OK
 - Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...) OK
 - Class diagramme OK
 - Sequence diagramme OK (que tours)
-- Activity diagramme
+- Activity diagramme OK
 - Description (must be justify) of at least 2 design pattterns and the problemes they resolve
 - Description (must be justify) of at least 2 SOLID principles and the problemes they resolve
 - A extensibility demonstration : how to add a new tower/enemy type
