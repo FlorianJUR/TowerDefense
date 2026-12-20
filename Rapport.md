@@ -22,15 +22,47 @@ Contraintes a respecté lors de la conception:
 - Sauvegarde persistante des meilleurs scores (vague atteinte, victoire ou défaite, or dépensé, date).
 - Fonctionnalité supplémentaire : un boss immunisé au ralentissement, possédant beaucoup de points de vie et capable de détruire la base en un seul coup.
 - Bouton de redémarrage disponible après une partie.
-- Les cartes peuvent être modifiées dans Map1.json, de nouveaux ennemis peuvent être créés dans EnemyType.json, de nouvelles tours dans TowerType.json et de nouvelles vagues dans Wave.json.
+- Les cartes peuvent être modifiées dans `Map1.json`, de nouveaux ennemis peuvent être créés dans `EnemyType.json`, de nouvelles tours dans `TowerType.json` et de nouvelles vagues dans `Wave.json`.
 - Les scores sont sauvés dans `scores.json` dans `%AppData%`, en dehors des fichiers contenant le code car il est mis à jour pedant la partie.
 
 ## Fonctionnalité supplémentaire : Le Boss
 
+J'ai choisi d'intégrer un boss car, grâce à notre architecture, il est défini uniquement dans le `EnemyType.json`. Aucune nouvelle classe n'est nécessaire, cela prouve l'extenssiblitié du projet
+
+```json
+{
+  "type": "boss",
+  "health": 60,
+  "speed": 3,
+  "reward": 150,
+  "damage": 100,
+  "color": "Navy",
+  "size": 30,
+  "immuneToSlow": true
+}
+```
+
+Il apparaît seul à la fin de la dernière vague (`Wave.json`, vague 11). Il se distingue des autres ennemis de trois manières :
+
+- Beaucoup de points de vie (60)
+- Immunité à la tour de ralentissement : la méthode `Slow()` s'arrête immédiatement si `ImmuneToSlow` est à `true`.
+- Dégâts de 100, l'intégralité des points de vie de la base. Autrement dit, s'il atteint la base, la partie est perdue.
+
+Dans `Enemy.cs`
+
+```C#
+    public void Slow(double factor, double duration)
+    {
+        if (ImmuneToSlow) return;
+        Speed = baseSpeed * factor;
+        slowTimer = duration;
+    }
+```
+
 Must contain:
 
-- Introduction with a general context
-- Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...)
+- Introduction with a general context OK
+- Desciption of the additionnal functionnality (ex: boss, map editor, infinit mode, ...) OK
 - Class diagramme
 - Sequence diagramme
 - Activity diagramme
