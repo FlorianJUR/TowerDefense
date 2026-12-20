@@ -449,6 +449,30 @@ Comment nous respectons ce principe. La classe `Tower` dépend des interfaces `A
 
 De son côté, le `ViewModel` utilise l'interface `ScoreRepository` pour accéder aux scores sauvegardés, sans connaître les détails de leur stockage.
 
+## 8. Extensibilité
+
+### Ajout d'une nouvelle tour: Sniper
+
+Si nous utilisons une attaque "single" ou "area" déjà defini, je peux ajouter une nouvelle tour dans `TowerType.json` sans modifier de code.
+
+```json
+{
+  "type": "sniper",
+  "attack": "single",
+  "cost": 120,
+  "range": 5,
+  "damage": 4,
+  "reload": 2.5,
+  "color": "Red",
+  "effect": 0,
+  "radius": 0,
+  "upgradeCost": 80,
+  "maxLevel": 3
+}
+```
+
+Le bouton `TYPE DE TOUR` va parcourir tous les types de tour définis dans le fichier `TowerType.json`. Je pourrais ainsi choisir cette tour et la placer dans le jeu.
+
 Must contain:
 
 - Introduction with a general context OK
@@ -458,5 +482,5 @@ Must contain:
 - Activity diagramme OK
 - Description (must be justify) of at least 2 design pattterns and the problemes they resolve OK
 - Description (must be justify) of at least 2 SOLID principles and the problemes they resolve OK
-- A extensibility demonstration : how to add a new tower/enemy type
+- A extensibility demonstration : how to add a new tower/enemy type OK
 - Conclusion
