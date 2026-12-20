@@ -420,6 +420,35 @@ J'utilise aussi le patterne **_MVVM_**, qui garde `GameLogic` sans aucune réfé
 
 J'utilise également une **_Repository_** avec `ScoreRepository`, qui cache le fichier `scores.json` au jeu.
 
+## 7. Principes SOLID
+
+Rappel: **S**ingle Responability, **O**pen/Closed, **L**iskov Substitution, **I**nterface Segregation et **D**ependency Inversion
+
+### Open / Closed
+
+Le principe établi que le code est ouvert à l'extension mais fermé à la modification du code existant.
+
+Si on ne respecte pas ce principe, l'ajout d'une nouvelle tour, d'un nouvel ennemi ou d'une nouvelle vague aurait nécessité de modifier les classes GameEngine, Tower ou Enemy, avec le risque d'introduire des erreurs dans les fonctionnalités déjà opérationnelles.
+
+Ici, le contenu (types d'ennemis, de tours, vagues) du jeu est défini sous forme de données dans une fichier `.json`et les comportements (attaque, ciblage, déplacement) sont gérés par des interfaces :
+
+| Ce que je souhaite ajouter          | Ce que je dois faire                                              | Code existant à modifier                     |
+| ----------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| Un nouvel ennemi (boss, flyer...)   | Ajouter l'énnemi dans `EnemyType.json`                            | Aucun                                        |
+| Une nouvelle tour                   | Ajouter la tour dans `TowerType.json`                             | Aucun                                        |
+| Une nouvelle vague                  | Modifier ou ajouter `Wave.json`                                   | Aucun                                        |
+| Une nouvelle attaque ou déplacement | Créer une nouvelle classe implémentant l'interface correspondante | Une ligne d'enregistrement dans la "factory" |
+
+## Dependency Inversion
+
+Selon le principe, une classe ne doit pas dépendre directement d'une autre classe précise, mais plutôt d'une interface qui définit ce qu'elle doit faire.
+
+Si la classe `Tower` faisait directement appel à `SlowAttack` ou `ClosestTargeting`, il serait impossible d'utiliser un autre type d'attaque ou de ciblage sans devoir modifier son code.
+
+Comment nous respectons ce principe. La classe `Tower` dépend des interfaces `AttackStrat` et `TargetingStrat`, tandis que la classe `Enemy` dépend de l'interface `MovementStrat`.
+
+De son côté, le `ViewModel` utilise l'interface `ScoreRepository` pour accéder aux scores sauvegardés, sans connaître les détails de leur stockage.
+
 Must contain:
 
 - Introduction with a general context OK
@@ -428,6 +457,6 @@ Must contain:
 - Sequence diagramme OK (que tours)
 - Activity diagramme OK
 - Description (must be justify) of at least 2 design pattterns and the problemes they resolve OK
-- Description (must be justify) of at least 2 SOLID principles and the problemes they resolve
+- Description (must be justify) of at least 2 SOLID principles and the problemes they resolve OK
 - A extensibility demonstration : how to add a new tower/enemy type
 - Conclusion
