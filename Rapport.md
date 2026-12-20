@@ -4,7 +4,7 @@ Participant : Florian JURQUET 24092
 
 ## 1. Introduction
 
-Notre projet est un jeu de type Tower Defense, développé en C# avec Avalonia UI. Les ennemis se déplacent depuis une case d'apparition jusqu'à la base du joueur. Ce dernier gagne de l'or en éliminant les ennemis, qu'il peut ensuite utiliser pour construire, améliorer et vendre des tours. La partie se termine par une victoire (lorsque toutes les vagues d'ennemis ont été éliminées) ou une défaite (lorsque la base est détruite). Les meilleurs scores sont sauvegardés.
+Mon projet est un jeu de type Tower Defense, développé en C# avec Avalonia UI. Les ennemis se déplacent depuis une case d'apparition jusqu'à la base du joueur. Ce dernier gagne de l'or en éliminant les ennemis, qu'il peut ensuite utiliser pour construire, améliorer et vendre des tours. La partie se termine par une victoire (lorsque toutes les vagues d'ennemis ont été éliminées) ou une défaite (lorsque la base est détruite). Les meilleurs scores sont sauvegardés.
 
 Contraintes a respecté lors de la conception:
 
@@ -23,6 +23,9 @@ Contraintes a respecté lors de la conception:
 - Fonctionnalité supplémentaire : un boss immunisé au ralentissement, possédant beaucoup de points de vie et capable de détruire la base en un seul coup.
 - Bouton de redémarrage disponible après une partie.
 - Les cartes peuvent être modifiées dans Map1.json, de nouveaux ennemis peuvent être créés dans EnemyType.json, de nouvelles tours dans TowerType.json et de nouvelles vagues dans Wave.json.
+- Les scores sont sauvés dans `scores.json` dans `%AppData%`, en dehors des fichiers contenant le code car il est mis à jour pedant la partie.
+
+## Fonctionnalité supplémentaire : Le Boss
 
 Must contain:
 
