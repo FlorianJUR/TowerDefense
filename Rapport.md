@@ -362,6 +362,64 @@ flowchart TD
     End -- non --> Quit([Fermeture du jeu])
 ```
 
+## 6. Design Patterns
+
+### Strategy Pattern
+
+J'ai utilisé un patterne de stratégie avec des interfaces sur le ciblage, l'attaque et le déplacement.
+
+| Stratégie   | Interface      | Implémentations                                        | Utilisée par |
+| ----------- | -------------- | ------------------------------------------------------ | ------------ |
+| Ciblage     | TargetingStrat | ClosestTargeting, StrongestTargeting, WeakestTargeting | Tower        |
+| Attaque     | AttackStrat    | SingleAttack, AreaAttack, SlowAttack                   | Tower        |
+| Déplacement | MovementStrat  | PathMovement, FlyingMovement                           | Enemy        |
+
+Au départ, mes classes décidaient tout elles-mêmes. `Tower.Update` tirait toujours sur le premier ennemi de la liste, et `Enemy.Update` ne savait que suivre le chemin. Pour ajouter une nouvelle règle (viser l'ennemi le plus faible, toucher plusieurs ennemis à la fois, faire voler un ennemi), il aurait fallu ajouter des `if / else` dans `Tower` ou `Enemy`, et modifier du code qui fonctionnait déjà.
+
+Pour remédier à ce problème, j'ai déplacé chaque comportement dans sa propre petite classe, derrière une interface. `Tower` et `Enemy` ne décident plus comment faire. Ils appellent seulement le comportement qu'on leur a donné.
+
+```C#
+Enemy target = targeting.Choose(this, enemies);
+if (target != null)
+{
+    attack.Fire(this, target, enemies);
+    timer = 0;
+}
+```
+
+Avantages:
+
+- **Flexible** : le joueur peut changer le ciblage pendant la partie, et chaque tour a son propre ciblage.
+- **Facile à étendre** : un nouveau comportement est une nouvelle classe et `Tower` et `Enemy` ne sont
+  pas modifiées.
+- **Simple à partager** : les stratégies ne gardent aucune donnée, donc un seul objet peut être
+  utilisé par toutes les tours.
+
+### Factory pattern
+
+`EnemyFactory.Create(type)` et `TowerFactory.Create(type, row, column)` construisent les objets à partir des définitions lues dans les fichiers `TowerType.json` et `EnemyType.json`.
+
+Sans "factory", `GameEngine` devrait savoir construire chaque ennemi et chaque tour. Chaque nouvel ennemi ou nouvelle tour nous obligerait à modifier le moteur de jeu. Avec la "factory", les définitions sont lu une seule fois et l'objet est construit à la demande. Le moteur donne seulement un nom de type.
+
+Par exempls, pour la tour `"slow"`, la "factory" lit ses informations dans `TowerType.json` (coût, portée, recharge...). Elle lit aussi le mot `"attack": "slow"` et donne à la tour le bon comportement : `SlowAttack`. Le code qui demande une tour n'a rien à écrire.
+
+```C#
+TowerDefinition definition = definitions[type];
+return new Tower(row, column, definition, attacks[definition.attack]);
+```
+
+Avantages:
+
+- **Moteur simple** : `GameEngine` dit seulement `Create(type)`. Il ne connaît ni les information des .json ni les classes.
+- **Facile à étendre** : un nouveau type est seulement à créer dans `TowerType.json` ou `EnemyType.json`.
+- **Lien avec Strategy Pattern** : la factory donne aussi la bonne Strategy (déplacement ou attaque) aux nouvaux objets.
+
+### MVVM et Repository
+
+J'utilise aussi le patterne **_MVVM_**, qui garde `GameLogic` sans aucune référence à Avalonia, comme ça je peux tester le code C# uniquement.
+
+J'utilise également une **_Repository_** avec `ScoreRepository`, qui cache le fichier `scores.json` au jeu.
+
 Must contain:
 
 - Introduction with a general context OK
@@ -369,7 +427,7 @@ Must contain:
 - Class diagramme OK
 - Sequence diagramme OK (que tours)
 - Activity diagramme OK
-- Description (must be justify) of at least 2 design pattterns and the problemes they resolve
+- Description (must be justify) of at least 2 design pattterns and the problemes they resolve OK
 - Description (must be justify) of at least 2 SOLID principles and the problemes they resolve
 - A extensibility demonstration : how to add a new tower/enemy type
 - Conclusion
