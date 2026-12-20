@@ -2,7 +2,7 @@
   "enemies": [
     {
       "type": "normal",
-      "health": 5,
+      "health": 4,
       "speed": 2,
       "reward": 10,
       "damage": 20,
